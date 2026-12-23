@@ -823,6 +823,12 @@ abstract class AppLocalizations {
   /// **'Signal strength (dBm)'**
   String get signalDbmLabel;
 
+  /// No description provided for @signalStrengthsGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal strengths'**
+  String get signalStrengthsGroupTitle;
+
   /// No description provided for @noSims.
   ///
   /// In en, this message translates to:

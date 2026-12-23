@@ -226,10 +226,9 @@ class DetailRow extends StatelessWidget {
     final TextStyle? labelStyle = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final String? labelDescription = glossaryDescriptionForLabel(
-      localizations,
-      label,
-    );
+    final String? labelDescription =
+        glossaryDescriptionForLabel(localizations, label) ??
+        glossaryDescriptionForValue(localizations, label);
     final Widget labelText = labelDescription == null
         ? Text(label, style: labelStyle)
         : InkWell(

@@ -4,6 +4,13 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.telephony.CellSignalStrength
+import android.telephony.CellSignalStrengthCdma
+import android.telephony.CellSignalStrengthGsm
+import android.telephony.CellSignalStrengthLte
+import android.telephony.CellSignalStrengthNr
+import android.telephony.CellSignalStrengthTdscdma
+import android.telephony.CellSignalStrengthWcdma
 import android.telephony.SignalStrength
 import android.telephony.SubscriptionInfo
 import android.telephony.SubscriptionManager
@@ -149,6 +156,7 @@ class CellularSnapshotReader(private val context: Context) {
         } else {
             null
         }
+        val signalStrengths = readCellSignalStrengths(signalStrength)
         // SubscriptionInfo.getMccString()/getMncString() were added in API 29.
         val mobileCountryCode = try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -213,7 +221,45 @@ class CellularSnapshotReader(private val context: Context) {
             "dataState" to readDataStateToken(dataState),
             "signalStrengthLevel" to signalStrengthLevel,
             "signalStrengthDbm" to signalStrengthDbm,
+            "signalStrengths" to signalStrengths,
         )
+    }
+
+    /**
+     * One entry per radio technology in [SignalStrength] (for example separate
+     * LTE and 5G NR values), available from Android 10 (API 29).
+     */
+    private fun readCellSignalStrengths(
+        signalStrength: SignalStrength?,
+    ): List<Map<String, Any?>> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || signalStrength == null) {
+            return emptyList()
+        }
+        return try {
+            signalStrength.cellSignalStrengths.map { cellSignal ->
+                mapOf(
+                    "networkType" to readCellSignalTypeName(cellSignal),
+                    "dbm" to cellSignal.dbm.takeIf { it < 0 },
+                    "level" to cellSignal.level,
+                )
+            }
+        } catch (exception: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun readCellSignalTypeName(cellSignal: CellSignalStrength): String? {
+        return when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                cellSignal is CellSignalStrengthNr -> "5G NR"
+            cellSignal is CellSignalStrengthLte -> "LTE"
+            cellSignal is CellSignalStrengthWcdma -> "WCDMA"
+            cellSignal is CellSignalStrengthGsm -> "GSM"
+            cellSignal is CellSignalStrengthCdma -> "CDMA"
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+                cellSignal is CellSignalStrengthTdscdma -> "TD-SCDMA"
+            else -> null
+        }
     }
 
     private fun readSimStateToken(simState: Int?): String? {

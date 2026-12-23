@@ -135,6 +135,17 @@ class _SimDetails extends StatelessWidget {
           label: localizations.signalDbmLabel,
           value: sim.signalStrengthDbm?.toString(),
         ),
+        if (sim.signalStrengths.isNotEmpty)
+          DetailGroup(
+            title: localizations.signalStrengthsGroupTitle,
+            children: <Widget>[
+              for (final CellSignalSnapshot signal in sim.signalStrengths)
+                DetailRow(
+                  label: signal.networkType ?? localizations.notAvailable,
+                  value: signal.dbm == null ? null : '${signal.dbm} dBm',
+                ),
+            ],
+          ),
       ],
     );
   }

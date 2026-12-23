@@ -393,6 +393,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signalDbmLabel => 'Signal strength (dBm)';
 
   @override
+  String get signalStrengthsGroupTitle => 'Signal strengths';
+
+  @override
   String get noSims => 'No SIM information available';
 
   @override

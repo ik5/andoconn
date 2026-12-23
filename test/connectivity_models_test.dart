@@ -86,6 +86,11 @@ void main() {
       expect(sim.dataState, 'CONNECTED');
       expect(sim.signalStrengthLevel, 4);
       expect(sim.signalStrengthDbm, -85);
+      expect(sim.signalStrengths, hasLength(2));
+      expect(sim.signalStrengths.first.networkType, '5G NR');
+      expect(sim.signalStrengths.first.dbm, -85);
+      expect(sim.signalStrengths.last.networkType, 'LTE');
+      expect(sim.signalStrengths.last.level, 3);
 
       expect(snapshot.bluetooth.supported, isTrue);
       expect(snapshot.bluetooth.enabled, isTrue);

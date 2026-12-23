@@ -368,6 +368,27 @@ class WifiSnapshot {
 
 /// One SIM/subscription entry from Android's telephony APIs.
 ///
+/// One radio technology's signal reading inside a SIM subscription.
+class CellSignalSnapshot {
+  const CellSignalSnapshot({
+    required this.networkType,
+    required this.dbm,
+    required this.level,
+  });
+
+  final String? networkType;
+  final int? dbm;
+  final int? level;
+
+  factory CellSignalSnapshot.fromMap(Map<String, dynamic> map) {
+    return CellSignalSnapshot(
+      networkType: _stringOrNull(map['networkType']),
+      dbm: _intOrNull(map['dbm']),
+      level: _intOrNull(map['level']),
+    );
+  }
+}
+
 /// Values are identifiers such as MCC/MNC and state tokens, not hardware IDs
 /// like IMEI or ICCID.
 class SimSnapshot {
@@ -388,6 +409,7 @@ class SimSnapshot {
     required this.dataState,
     required this.signalStrengthLevel,
     required this.signalStrengthDbm,
+    required this.signalStrengths,
   });
 
   final int? subscriptionId;
@@ -406,6 +428,7 @@ class SimSnapshot {
   final String? dataState;
   final int? signalStrengthLevel;
   final int? signalStrengthDbm;
+  final List<CellSignalSnapshot> signalStrengths;
 
   factory SimSnapshot.fromMap(Map<String, dynamic> map) {
     return SimSnapshot(
@@ -426,6 +449,9 @@ class SimSnapshot {
       dataState: _stringOrNull(map['dataState']),
       signalStrengthLevel: _intOrNull(map['signalStrengthLevel']),
       signalStrengthDbm: _intOrNull(map['signalStrengthDbm']),
+      signalStrengths: _objectList(map['signalStrengths'])
+          .map((item) => CellSignalSnapshot.fromMap(_stringKeyedMap(item)))
+          .toList(growable: false),
     );
   }
 }

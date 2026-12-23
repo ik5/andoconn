@@ -90,10 +90,13 @@ void main() {
     await _scrollToText(tester, 'SIM slot 1');
     expect(find.text('Example Mobile'), findsWidgets);
     expect(find.text('Physical SIM'), findsOneWidget);
-    expect(find.text('5G NR'), findsOneWidget);
-    expect(find.text('LTE'), findsOneWidget);
+    expect(find.text('5G NR'), findsWidgets);
+    expect(find.text('LTE'), findsWidgets);
     expect(find.text('Connected'), findsOneWidget);
     expect(find.text('Ready'), findsOneWidget);
+    await _scrollToText(tester, 'Signal strengths');
+    expect(find.text('-85 dBm'), findsOneWidget);
+    expect(find.text('-95 dBm'), findsOneWidget);
 
     await _scrollToText(tester, 'Connected devices');
     expect(find.text('Bonded devices'), findsOneWidget);
@@ -674,8 +677,11 @@ void main() {
       connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
     );
 
-    await _scrollToText(tester, 'LTE');
-    await tester.tap(find.text('LTE'));
+    await _scrollToText(tester, 'Signal strengths');
+    final Finder lteLabel = find.text('LTE').last;
+    await tester.ensureVisible(lteLabel);
+    await tester.pumpAndSettle();
+    await tester.tap(lteLabel);
     await tester.pumpAndSettle();
     expect(
       find.text('LTE (Long Term Evolution) is the 4G cellular standard.'),

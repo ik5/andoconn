@@ -33,7 +33,8 @@ cover building, installing, debugging, testing, and how the pieces fit together.
   frequency, channel, band, standard, and security type when exposed by Android.
 - **Cellular & SIM**: mobile data state and per-SIM details exposed by Android,
   including carrier, SIM type (eSIM or physical SIM on Android 9+), MCC/MNC,
-  country, roaming, network types, data state, and signal strength.
+  country, roaming, network types, data state, overall signal level, and
+  per-technology signal strengths (Android 10+).
 - **Bluetooth**: adapter support and state, bonded devices, and connected-profile
   devices (device lists are counted and collapsed when they hold more than one
   entry).

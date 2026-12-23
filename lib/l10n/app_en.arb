@@ -171,6 +171,7 @@
   "dataStateLabel": "Data state",
   "signalLevelLabel": "Signal level",
   "signalDbmLabel": "Signal strength (dBm)",
+  "signalStrengthsGroupTitle": "Signal strengths",
   "noSims": "No SIM information available",
   "simTypeEsim": "eSIM",
   "simTypePhysicalSim": "Physical SIM",

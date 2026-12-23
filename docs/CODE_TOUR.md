@@ -99,7 +99,9 @@ number. Without `READ_PHONE_STATE` it returns an empty SIM list and
 `isEmbedded` field is `null`, so the UI shows **Not available**.
 
 Token helpers near the bottom convert numeric constants to strings such as
-`READY`, `CONNECTED`, or `LTE` / `5G NR`.
+`READY`, `CONNECTED`, or `LTE` / `5G NR`. On Android 10+ it also lists one signal
+reading per radio technology (LTE, 5G NR, ...) from
+`SignalStrength.getCellSignalStrengths()`.
 
 ### `BluetoothSnapshotReader.kt`
 

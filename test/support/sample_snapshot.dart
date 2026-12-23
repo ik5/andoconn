@@ -104,6 +104,10 @@ Map<String, Object?> sampleSnapshotMap({
           'dataState': 'CONNECTED',
           'signalStrengthLevel': 4,
           'signalStrengthDbm': -85,
+          'signalStrengths': <Map<String, Object?>>[
+            <String, Object?>{'networkType': '5G NR', 'dbm': -85, 'level': 4},
+            <String, Object?>{'networkType': 'LTE', 'dbm': -95, 'level': 3},
+          ],
         },
       ],
     },

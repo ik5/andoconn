@@ -162,7 +162,9 @@ and Bluetooth available. Some rows need other conditions noted below.
       notice, **Not available** / empty SIM state, and **Grant permission**.
 - [ ] Tap **Grant permission**, allow it: SIM entry appears with carrier,
       MCC/MNC, slot, SIM type, SIM state, network types, data state, signal
-      strength (dBm on Android 10+).
+      strength (dBm on Android 10+), and a per-technology signal list.
+- [ ] On Android 10+ with a 5G phone: **Signal strengths** lists separate LTE
+      and 5G NR readings; tapping a technology name explains it.
 - [ ] On Android 9+ with a physical SIM: SIM type shows **Physical SIM**. With
       an active eSIM profile: it shows **eSIM** (compare with Settings → SIMs).
 - [ ] On Android 7–8.1 (API 24–27): SIM type shows **Not available**, and the
