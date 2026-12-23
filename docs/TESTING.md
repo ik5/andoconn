@@ -44,7 +44,7 @@ flutter test test/widget_test.dart -r expanded
 | `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM type/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
 | `test/value_formatting_test.dart` | Decimal formatting, joining non-empty lines, timestamp and refresh-time formatting with the active localization. |
 | `test/external_ip_service_test.dart` | The fixed IPv4/IPv6 endpoints and headers, separate family failures, wrong-family addresses, bad JSON shapes, thrown network errors. Uses `HttpOverrides` with a fake HTTP client, so the real service runs unchanged. |
-| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer theme selection/saved mode/version, language list limited to translated languages plus RTL/LTR switching and saved-language fallback with injected locales, tap-to-explain labels and values, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
+| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer theme selection/saved mode/version, language list limited to translated languages plus RTL/LTR switching and saved-language fallback with injected locales, tap-to-explain labels and values, down-interface subgroup collapsed/expanded, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
 
 Shared test helpers:
 
@@ -121,6 +121,9 @@ and Bluetooth available. Some rows need other conditions noted below.
       and refresh; fields update.
 - [ ] With a VPN active (if you have one configured), VPN transport/interface
       appears; app never performs port scans or identifies VPN software.
+- [ ] Down interfaces (for example `dummy0` or `rmnet_*` that are not up) are not
+      mixed into the main interface list: they appear under **Down network
+      interfaces (N)**, which starts collapsed, and expand on tap.
 
 ### Wi-Fi and bug-fix check 1
 

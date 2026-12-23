@@ -28,6 +28,29 @@ class ZebraScope extends InheritedWidget {
 /// Layout uses start/end concepts instead of fixed left/right where possible so
 /// future right-to-left translations can mirror the dashboard.
 
+/// Wraps row-like children with alternating [ZebraScope] parity.
+///
+/// Permission notices, muted text, spacers, and aligned buttons do not consume
+/// a stripe, so the alternation follows the actual detail rows.
+List<Widget> applyZebraStriping(List<Widget> children) {
+  final List<Widget> stripedChildren = <Widget>[];
+  int stripeIndex = 0;
+  for (final Widget child in children) {
+    final bool consumesStripe =
+        child is! PermissionNotice &&
+        child is! MutedText &&
+        child is! SizedBox &&
+        child is! Align;
+    stripedChildren.add(
+      ZebraScope(isOdd: consumesStripe && stripeIndex.isOdd, child: child),
+    );
+    if (consumesStripe) {
+      stripeIndex += 1;
+    }
+  }
+  return stripedChildren;
+}
+
 /// Top-level collapsible dashboard section. Expanded by default.
 class SectionCard extends StatelessWidget {
   const SectionCard({
@@ -64,28 +87,9 @@ class SectionCard extends StatelessWidget {
         ),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        children: _buildStripedChildren(children),
+        children: applyZebraStriping(children),
       ),
     );
-  }
-
-  static List<Widget> _buildStripedChildren(List<Widget> children) {
-    final List<Widget> stripedChildren = <Widget>[];
-    int stripeIndex = 0;
-    for (final Widget child in children) {
-      final bool consumesStripe =
-          child is! PermissionNotice &&
-          child is! MutedText &&
-          child is! SizedBox &&
-          child is! Align;
-      stripedChildren.add(
-        ZebraScope(isOdd: consumesStripe && stripeIndex.isOdd, child: child),
-      );
-      if (consumesStripe) {
-        stripeIndex += 1;
-      }
-    }
-    return stripedChildren;
   }
 }
 
@@ -100,25 +104,11 @@ class DetailGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final bool isOddGroup = ZebraScope.maybeIsOdd(context) ?? false;
-    final Color groupColor = isOddGroup
-        ? theme.colorScheme.primaryContainer.withValues(alpha: 0.28)
-        : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.34);
-    final List<Widget> stripedChildren = <Widget>[];
-    int stripeIndex = 0;
-    for (final Widget child in children) {
-      final bool consumesStripe = child is! MutedText && child is! SizedBox;
-      stripedChildren.add(
-        ZebraScope(isOdd: consumesStripe && stripeIndex.isOdd, child: child),
-      );
-      if (consumesStripe) {
-        stripeIndex += 1;
-      }
-    }
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
       decoration: BoxDecoration(
-        color: groupColor,
+        color: detailGroupBackgroundColor(theme, isOddGroup),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -132,8 +122,60 @@ class DetailGroup extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          ...stripedChildren,
+          ...applyZebraStriping(children),
         ],
+      ),
+    );
+  }
+}
+
+/// The alternating background shared by groups at every nesting level.
+Color detailGroupBackgroundColor(ThemeData theme, bool isOddGroup) {
+  return isOddGroup
+      ? theme.colorScheme.primaryContainer.withValues(alpha: 0.28)
+      : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.34);
+}
+
+/// A [DetailGroup] whose rows stay hidden until the user expands it.
+///
+/// Used for long, low-interest lists such as down network interfaces so they
+/// do not push the useful rows off screen.
+class CollapsibleDetailGroup extends StatelessWidget {
+  const CollapsibleDetailGroup({
+    super.key,
+    required this.title,
+    required this.children,
+  });
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool isOddGroup = ZebraScope.maybeIsOdd(context) ?? false;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: detailGroupBackgroundColor(theme, isOddGroup),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: ExpansionTile(
+        initiallyExpanded: false,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 8),
+        childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+        iconColor: theme.colorScheme.secondary,
+        collapsedIconColor: theme.colorScheme.onSurfaceVariant,
+        title: Text(
+          title,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.secondary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        children: applyZebraStriping(children),
       ),
     );
   }

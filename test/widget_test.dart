@@ -804,4 +804,32 @@ void main() {
     expect(find.text('English'), findsOneWidget);
     expect(find.text('עברית'), findsNothing);
   });
+
+  testWidgets('down network interfaces are grouped and collapsed by default', (
+    WidgetTester tester,
+  ) async {
+    final Map<String, Object?> map = sampleSnapshotMap();
+    final List<Map<String, Object?>> interfaces =
+        map['networkInterfaces']! as List<Map<String, Object?>>;
+    interfaces.add(<String, Object?>{
+      'name': 'eth0',
+      'isUp': false,
+      'maximumTransmissionUnit': 1500,
+      'addresses': <String>[],
+    });
+
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(
+        snapshot: ConnectivitySnapshot.fromMap(map),
+      ),
+    );
+
+    await _scrollToText(tester, 'Down network interfaces (1)');
+    expect(find.text('eth0'), findsNothing);
+
+    await tester.tap(find.text('Down network interfaces (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('eth0'), findsOneWidget);
+  });
 }

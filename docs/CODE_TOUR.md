@@ -200,10 +200,12 @@ load data themselves.
 
 Shared visual pieces: `SectionCard` (collapsible `ExpansionTile` card),
 `DetailGroup` (group heading), `DetailRow` (label + value, showing localized
-"Not available" for `null`), `MutedText`, and `PermissionNotice`. `ZebraScope`
-passes even/odd parity so `DetailGroup` and `DetailRow` can apply alternating
-background shades. Rows also make recognised labels and technical values
-tappable, opening the explanation dialog from `lib/ui/glossary.dart`.
+"Not available" for `null`), `MutedText`, and `PermissionNotice`.
+`CollapsibleDetailGroup` is a group that starts collapsed, used for down network
+interfaces. `ZebraScope` and `applyZebraStriping` pass even/odd parity so
+`DetailGroup` and `DetailRow` can apply alternating background shades at every
+nesting level. Rows also make recognised labels and technical values tappable,
+opening the explanation dialog from `lib/ui/glossary.dart`.
 
 ### `lib/ui/glossary.dart`
 

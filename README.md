@@ -25,7 +25,8 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 - **Overview**: airplane mode, data saver, default network transports, default
   data subscription and SIM.
 - **Interfaces, IP & DNS**: active network capabilities, link addresses, routes,
-  DNS servers, search domains, private DNS, HTTP proxy, and network interfaces.
+  DNS servers, search domains, private DNS, HTTP proxy, and network interfaces
+  (interfaces that are down are grouped into a collapsed subgroup).
 - **Wi-Fi**: current connection state, SSID, signal strength, link speeds,
   frequency, channel, band, standard, and security type when exposed by Android.
 - **Cellular & SIM**: mobile data state and per-SIM details exposed by Android,
@@ -40,10 +41,10 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 
 The dashboard is one scrollable list of collapsible Material 3 cards with a
 smaller app title that scrolls with the content. A hamburger menu offers
-system/light/dark mode and a language selector that lists only languages with
-actual translations (English today), remembers both choices, and shows the
-version. When a right-to-left translation such as Hebrew or Arabic is added,
-selecting it mirrors the layout; interface text otherwise stays English.
+system/light/dark mode and a language selector that lists only
+languages with actual translations (English today), remembers both choices, and
+shows the version. When a right-to-left translation such as Hebrew or Arabic is
+added, selecting it mirrors the layout; interface text otherwise stays English.
 Technical labels and values such as LTE, 5G NR, Wi-Fi standards, and SIM states
 can be tapped for a plain-language explanation. Groups and the rows inside them
 use alternating background shades to make lines easier to follow.

@@ -62,6 +62,14 @@
   },
   "defaultNetworkGroupTitle": "Default network",
   "networkInterfacesGroupTitle": "Network interfaces",
+  "downNetworkInterfacesGroupTitle": "Down network interfaces ({count})",
+  "@downNetworkInterfacesGroupTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "transportsLabel": "Transports",
   "transportWifi": "Wi-Fi",
   "transportCellular": "Cellular",

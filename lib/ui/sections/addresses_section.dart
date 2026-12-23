@@ -20,6 +20,14 @@ class AddressesSection extends StatelessWidget {
     final List<NetworkSnapshot> otherNetworks = overview.networks
         .where((network) => !network.isDefault)
         .toList(growable: false);
+    final List<NetworkInterfaceSnapshot> upOrUnknownInterfaces = snapshot
+        .networkInterfaces
+        .where((networkInterface) => networkInterface.isUp != false)
+        .toList(growable: false);
+    final List<NetworkInterfaceSnapshot> downInterfaces = snapshot
+        .networkInterfaces
+        .where((networkInterface) => networkInterface.isUp == false)
+        .toList(growable: false);
 
     return SectionCard(
       title: localizations.addressesTitle,
@@ -37,17 +45,33 @@ class AddressesSection extends StatelessWidget {
             title: localizations.activeNetworkTitle(index + 1),
             network: otherNetworks[index],
           ),
-        DetailGroup(
-          title: localizations.networkInterfacesGroupTitle,
-          children: <Widget>[
-            if (snapshot.networkInterfaces.isEmpty)
-              MutedText(localizations.noInterfaces)
-            else
-              for (final NetworkInterfaceSnapshot networkInterface
-                  in snapshot.networkInterfaces)
-                _NetworkInterfaceDetails(networkInterface: networkInterface),
-          ],
-        ),
+        if (snapshot.networkInterfaces.isEmpty)
+          DetailGroup(
+            title: localizations.networkInterfacesGroupTitle,
+            children: <Widget>[MutedText(localizations.noInterfaces)],
+          )
+        else ...<Widget>[
+          if (upOrUnknownInterfaces.isNotEmpty)
+            DetailGroup(
+              title: localizations.networkInterfacesGroupTitle,
+              children: <Widget>[
+                for (final NetworkInterfaceSnapshot networkInterface
+                    in upOrUnknownInterfaces)
+                  _NetworkInterfaceDetails(networkInterface: networkInterface),
+              ],
+            ),
+          if (downInterfaces.isNotEmpty)
+            CollapsibleDetailGroup(
+              title: localizations.downNetworkInterfacesGroupTitle(
+                downInterfaces.length,
+              ),
+              children: <Widget>[
+                for (final NetworkInterfaceSnapshot networkInterface
+                    in downInterfaces)
+                  _NetworkInterfaceDetails(networkInterface: networkInterface),
+              ],
+            ),
+        ],
       ],
     );
   }
