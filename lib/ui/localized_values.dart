@@ -15,6 +15,14 @@ String? localizeBoolean(AppLocalizations localizations, bool? value) {
   };
 }
 
+String? localizeSimType(AppLocalizations localizations, bool? isEmbedded) {
+  return switch (isEmbedded) {
+    null => null,
+    true => localizations.simTypeEsim,
+    false => localizations.simTypePhysicalSim,
+  };
+}
+
 String? localizeProviderName(AppLocalizations localizations, String? provider) {
   return switch (provider) {
     null => null,

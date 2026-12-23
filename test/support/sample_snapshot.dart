@@ -78,6 +78,7 @@ Map<String, Object?> sampleSnapshotMap({
         <String, Object?>{
           'subscriptionId': 1,
           'slotIndex': 0,
+          'isEmbedded': false,
           'carrierName': 'Example Mobile',
           'displayName': 'Example Mobile',
           'mobileCountryCode': '310',

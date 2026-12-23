@@ -324,6 +324,7 @@ class SimSnapshot {
   const SimSnapshot({
     required this.subscriptionId,
     required this.slotIndex,
+    required this.isEmbedded,
     required this.carrierName,
     required this.displayName,
     required this.mobileCountryCode,
@@ -341,6 +342,7 @@ class SimSnapshot {
 
   final int? subscriptionId;
   final int? slotIndex;
+  final bool? isEmbedded;
   final String? carrierName;
   final String? displayName;
   final String? mobileCountryCode;
@@ -359,6 +361,7 @@ class SimSnapshot {
     return SimSnapshot(
       subscriptionId: _intOrNull(map['subscriptionId']),
       slotIndex: _intOrNull(map['slotIndex']),
+      isEmbedded: _boolOrNull(map['isEmbedded']),
       carrierName: _stringOrNull(map['carrierName']),
       displayName: _stringOrNull(map['displayName']),
       mobileCountryCode: _stringOrNull(map['mobileCountryCode']),

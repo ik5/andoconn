@@ -673,6 +673,12 @@ abstract class AppLocalizations {
   /// **'SIM slot'**
   String get simSlotLabel;
 
+  /// No description provided for @simTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SIM type'**
+  String get simTypeLabel;
+
   /// No description provided for @mobileCountryCodeLabel.
   ///
   /// In en, this message translates to:
@@ -738,6 +744,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No SIM information available'**
   String get noSims;
+
+  /// No description provided for @simTypeEsim.
+  ///
+  /// In en, this message translates to:
+  /// **'eSIM'**
+  String get simTypeEsim;
+
+  /// No description provided for @simTypePhysicalSim.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical SIM'**
+  String get simTypePhysicalSim;
 
   /// No description provided for @simStateAbsent.
   ///

@@ -12,6 +12,12 @@ void main() {
     expect(localizeBoolean(l10n, null), isNull);
   });
 
+  test('localizeSimType maps embedded, physical, and unavailable', () {
+    expect(localizeSimType(l10n, true), l10n.simTypeEsim);
+    expect(localizeSimType(l10n, false), l10n.simTypePhysicalSim);
+    expect(localizeSimType(l10n, null), isNull);
+  });
+
   test('localizeProviderName maps known providers and keeps other values', () {
     final Map<String, String> expected = <String, String>{
       'gps': l10n.gpsProviderLabel,

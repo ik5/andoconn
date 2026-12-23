@@ -29,8 +29,8 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 - **Wi-Fi**: current connection state, SSID, signal strength, link speeds,
   frequency, channel, band, standard, and security type when exposed by Android.
 - **Cellular & SIM**: mobile data state and per-SIM details exposed by Android,
-  including carrier, MCC/MNC, country, roaming, network types, data state, and
-  signal strength.
+  including carrier, SIM type (eSIM or physical SIM on Android 9+), MCC/MNC,
+  country, roaming, network types, data state, and signal strength.
 - **Bluetooth**: adapter support and state, bonded devices, and connected-profile
   devices.
 - **Location & GPS**: location service and provider state, last known location
@@ -67,6 +67,8 @@ unavailable values show **Not available** instead of failing the screen.
 - Android 7.0 and newer (API level 24+).
 - Data availability is best-effort and depends on the Android version, device
   vendor, permissions, and system restrictions.
+- SIM type (eSIM or physical SIM) uses `SubscriptionInfo.isEmbedded()` on
+  Android 9+ (API 28+); older versions show **Not available** for SIM type.
 
 ### Permissions
 

@@ -62,6 +62,7 @@ void main() {
       final SimSnapshot sim = snapshot.cellular.sims.single;
       expect(sim.subscriptionId, 1);
       expect(sim.slotIndex, 0);
+      expect(sim.isEmbedded, isFalse);
       expect(sim.carrierName, 'Example Mobile');
       expect(sim.displayName, 'Example Mobile');
       expect(sim.mobileCountryCode, '310');
@@ -110,6 +111,27 @@ void main() {
         'GPS': 6,
         'GALILEO': 6,
       });
+    });
+
+    test('parses an eSIM flag and leaves it null when unavailable', () {
+      final Map<String, Object?> map = sampleSnapshotMap();
+      final Map<String, Object?> cellular =
+          map['cellular']! as Map<String, Object?>;
+      final List<Map<String, Object?>> sims =
+          cellular['sims']! as List<Map<String, Object?>>;
+      final Map<String, Object?> sim = sims.single;
+
+      sim['isEmbedded'] = true;
+      expect(
+        ConnectivitySnapshot.fromMap(map).cellular.sims.single.isEmbedded,
+        isTrue,
+      );
+
+      sim['isEmbedded'] = null;
+      expect(
+        ConnectivitySnapshot.fromMap(map).cellular.sims.single.isEmbedded,
+        isNull,
+      );
     });
 
     test('uses safe defaults when the native map is empty', () {

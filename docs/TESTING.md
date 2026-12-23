@@ -38,7 +38,7 @@ flutter test test/widget_test.dart -r expanded
 | --- | --- |
 | `test/connectivity_models_test.dart` | Parsing a complete native snapshot map, safe defaults for an empty map, ignoring wrong types without throwing, ordering of lists, permission helper getters. |
 | `test/connectivity_service_test.dart` | The Dart method channel wrapper: method names, arguments, non-string map keys, non-map replies, permission result defaults, opening settings. Uses a mock channel handler. |
-| `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
+| `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM type/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
 | `test/value_formatting_test.dart` | Decimal formatting, joining non-empty lines, timestamp and refresh-time formatting with the active localization. |
 | `test/external_ip_service_test.dart` | The fixed IPv4/IPv6 endpoints and headers, separate family failures, wrong-family addresses, bad JSON shapes, thrown network errors. Uses `HttpOverrides` with a fake HTTP client, so the real service runs unchanged. |
 | `test/widget_test.dart` | Full dashboard rendering, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
@@ -67,8 +67,8 @@ by code inspection and must also be checked with the manual checklist below.
 Use a real Android phone (Android 7 through the latest you have). Install a
 fresh debug build with `flutter run -d <device-id>` or
 `flutter build apk --debug && adb install -r build/app/outputs/flutter-apk/app-debug.apk`.
-Do this on a phone with Wi-Fi, a SIM (if testing cellular), location, and
-Bluetooth available. Some rows need other conditions noted below.
+Do this on a phone with Wi-Fi, a SIM or eSIM (if testing cellular), location,
+and Bluetooth available. Some rows need other conditions noted below.
 
 ### Basic UI
 
@@ -127,10 +127,15 @@ Bluetooth available. Some rows need other conditions noted below.
 - [ ] With **Don't allow** phone permission: Cellular card shows the phone-state
       notice, **Not available** / empty SIM state, and **Grant permission**.
 - [ ] Tap **Grant permission**, allow it: SIM entry appears with carrier,
-      MCC/MNC, slot, SIM state, network types, data state, signal strength (dBm
-      on Android 10+).
-- [ ] On a dual-SIM phone: both SIMs appear, each with its own slot; the default
-      data SIM is marked; default data subscription in Overview matches.
+      MCC/MNC, slot, SIM type, SIM state, network types, data state, signal
+      strength (dBm on Android 10+).
+- [ ] On Android 9+ with a physical SIM: SIM type shows **Physical SIM**. With
+      an active eSIM profile: it shows **eSIM** (compare with Settings → SIMs).
+- [ ] On Android 7–8.1 (API 24–27): SIM type shows **Not available**, and the
+      app does not crash.
+- [ ] On a dual-SIM phone with physical SIM and eSIM: both appear as separate
+      entries; the default data SIM is marked; default data subscription in
+      Overview matches.
 - [ ] Toggle mobile data off/on and refresh: data enabled/data state update.
 - [ ] On a SIM-less device or emulator (if available): app does not crash; SIM
       rows show unavailable/empty state.
@@ -197,10 +202,11 @@ Bluetooth available. Some rows need other conditions noted below.
 ## Testing on an emulator (optional)
 
 An Android emulator works for most UI, permission, lifecycle, and network rows,
-but has no real SIM, GNSS satellites, or Bluetooth hardware, so those sections
-will show empty/unavailable values. The API level of the emulator determines
-which version-specific rows exist (for example create Android 12+ to test
-`BLUETOOTH_CONNECT`). Testing the four bug scenarios (active network under VPN,
-6 GHz Wi-Fi, GNSS revoke, telephony lookup under restricted settings) is most
-reliable on real hardware; emulator limitations should be noted rather than
-treated as app failures.
+but it has no eSIM/eUICC, GNSS satellites, or Bluetooth hardware, and its
+virtual SIM is not a real carrier subscription, so those sections will show
+empty/unavailable values. Testing eSIM detection requires a real eSIM-capable
+phone. The API level of the emulator determines which version-specific rows
+exist (for example create Android 12+ to test `BLUETOOTH_CONNECT`). Testing the
+four bug scenarios (active network under VPN, 6 GHz Wi-Fi, GNSS revoke,
+telephony lookup under restricted settings) is most reliable on real hardware;
+emulator limitations should be noted rather than treated as app failures.

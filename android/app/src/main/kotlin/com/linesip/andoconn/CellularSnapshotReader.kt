@@ -86,6 +86,16 @@ class CellularSnapshotReader(private val context: Context) {
     ): Map<String, Any?> {
         val subscriptionId = subscriptionInfo.subscriptionId
         val slotIndex = subscriptionInfo.simSlotIndex
+        // SubscriptionInfo.isEmbedded() was added in Android 9 (API 28).
+        val isEmbedded = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                subscriptionInfo.isEmbedded
+            } catch (exception: Exception) {
+                null
+            }
+        } else {
+            null
+        }
         val subscriptionTelephony = try {
             telephonyManager.createForSubscriptionId(subscriptionId)
         } catch (exception: Exception) {
@@ -189,6 +199,7 @@ class CellularSnapshotReader(private val context: Context) {
         return linkedMapOf(
             "subscriptionId" to subscriptionId,
             "slotIndex" to slotIndex,
+            "isEmbedded" to isEmbedded,
             "carrierName" to carrierName,
             "displayName" to displayName,
             "mobileCountryCode" to mobileCountryCode,

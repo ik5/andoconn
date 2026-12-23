@@ -314,6 +314,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get simSlotLabel => 'SIM slot';
 
   @override
+  String get simTypeLabel => 'SIM type';
+
+  @override
   String get mobileCountryCodeLabel => 'Mobile country code (MCC)';
 
   @override
@@ -345,6 +348,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSims => 'No SIM information available';
+
+  @override
+  String get simTypeEsim => 'eSIM';
+
+  @override
+  String get simTypePhysicalSim => 'Physical SIM';
 
   @override
   String get simStateAbsent => 'Absent';

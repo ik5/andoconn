@@ -77,6 +77,7 @@ void main() {
 
     await _scrollToText(tester, 'SIM slot 1');
     expect(find.text('Example Mobile'), findsWidgets);
+    expect(find.text('Physical SIM'), findsOneWidget);
     expect(find.text('5G NR'), findsOneWidget);
     expect(find.text('LTE'), findsOneWidget);
     expect(find.text('Connected'), findsOneWidget);
@@ -97,6 +98,27 @@ void main() {
 
     await _scrollToText(tester, 'External IP');
     expect(find.text('Not checked yet'), findsOneWidget);
+  });
+
+  testWidgets('labels an embedded subscription as eSIM', (
+    WidgetTester tester,
+  ) async {
+    final Map<String, Object?> map = sampleSnapshotMap();
+    final Map<String, Object?> cellular =
+        map['cellular']! as Map<String, Object?>;
+    final List<Map<String, Object?>> sims =
+        cellular['sims']! as List<Map<String, Object?>>;
+    sims.single['isEmbedded'] = true;
+
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(
+        snapshot: ConnectivitySnapshot.fromMap(map),
+      ),
+    );
+
+    await _scrollToText(tester, 'SIM type');
+    expect(find.text('eSIM'), findsOneWidget);
   });
 
   testWidgets('only queries external IP after the button is pressed', (

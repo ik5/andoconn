@@ -91,6 +91,10 @@ class _SimDetails extends StatelessWidget {
           value: displayedSlotNumber?.toString(),
         ),
         DetailRow(
+          label: localizations.simTypeLabel,
+          value: localizeSimType(localizations, sim.isEmbedded),
+        ),
+        DetailRow(
           label: localizations.mobileCountryCodeLabel,
           value: sim.mobileCountryCode,
         ),

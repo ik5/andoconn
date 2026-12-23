@@ -84,7 +84,9 @@ tokens such as `BAND_6_GHZ`, `11AX`, or `SAE`.
 Reads SIM and mobile-data state using `SubscriptionManager` and
 `TelephonyManager`. It never reads IMEI, IMSI, ICCID, SIM serial, or phone
 number. Without `READ_PHONE_STATE` it returns an empty SIM list and
-`dataEnabled = null`.
+`dataEnabled = null`. Each subscription's embedded/eSIM flag comes from
+`SubscriptionInfo.isEmbedded()` on Android 9+ (API 28+); on older versions the
+`isEmbedded` field is `null`, so the UI shows **Not available**.
 
 Token helpers near the bottom convert numeric constants to strings such as
 `READY`, `CONNECTED`, or `LTE` / `5G NR`.
