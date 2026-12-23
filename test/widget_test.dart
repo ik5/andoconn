@@ -832,4 +832,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('eth0'), findsOneWidget);
   });
+
+  testWidgets('drawer refresh reloads connectivity data and closes', (
+    WidgetTester tester,
+  ) async {
+    final FakeConnectivityService connectivityService = FakeConnectivityService(
+      snapshot: sampleSnapshot(),
+    );
+    await _pumpApp(tester, connectivityService: connectivityService);
+    expect(connectivityService.loadCount, 1);
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Refresh'));
+    await tester.pumpAndSettle();
+
+    expect(connectivityService.loadCount, 2);
+    expect(find.text('Appearance'), findsNothing);
+  });
 }

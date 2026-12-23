@@ -171,13 +171,15 @@ The only stateful screen. Responsibilities:
 
 - loads the first snapshot and shows a spinner;
 - shows a load-error screen if the first snapshot fails;
-- pulls to refresh (connectivity only, never external IP);
+- pulls to refresh or refreshes from the drawer (connectivity only, never
+  external IP);
 - ignores stale responses using a request generation counter;
 - requests permissions (one at a time) and refreshes afterward;
 - refreshes after returning from the background;
 - runs the external IP lookup only when the button calls it;
-- hosts the hamburger drawer for theme mode, language, and version, and keeps
-  the app name in the scrolling content instead of a persistent app bar title.
+- hosts the hamburger drawer for refresh, theme mode, language, and version,
+  and keeps the app name in the scrolling content instead of a persistent app
+  bar title.
 
 ### `lib/ui/sections/`
 

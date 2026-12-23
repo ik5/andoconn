@@ -40,8 +40,8 @@ cover building, installing, debugging, testing, and how the pieces fit together.
   `ipify.org`.
 
 The dashboard is one scrollable list of collapsible Material 3 cards with a
-smaller app title that scrolls with the content. A hamburger menu offers
-system/light/dark mode and a language selector that lists only
+smaller app title that scrolls with the content. A hamburger menu offers a data
+refresh action, system/light/dark mode and a language selector that lists only
 languages with actual translations (English today), remembers both choices, and
 shows the version. When a right-to-left translation such as Hebrew or Arabic is
 added, selecting it mirrors the layout; interface text otherwise stays English.

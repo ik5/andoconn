@@ -139,6 +139,12 @@ abstract class AppLocalizations {
   /// **'Open settings'**
   String get openAppSettings;
 
+  /// No description provided for @refreshAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refreshAction;
+
   /// No description provided for @overviewTitle.
   ///
   /// In en, this message translates to:

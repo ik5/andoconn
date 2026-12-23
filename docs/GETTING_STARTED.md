@@ -14,7 +14,7 @@ and GNSS status, and an optional external IP lookup.
 The app never changes phone settings and never scans for nearby Wi-Fi networks
 or Bluetooth devices. The only actions a user can take are:
 
-- pull down to refresh the snapshot;
+- pull down to refresh the snapshot, or use **Refresh** in the menu;
 - expand or collapse a section;
 - open the menu to choose System default, Light, or Dark appearance;
 - open the menu to choose a language (only languages with translations are

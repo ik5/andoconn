@@ -36,6 +36,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openAppSettings => 'Open settings';
 
   @override
+  String get refreshAction => 'Refresh';
+
+  @override
   String get overviewTitle => 'Overview';
 
   @override

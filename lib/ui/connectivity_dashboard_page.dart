@@ -211,6 +211,7 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
         languageCode: widget.languageCode,
         onLanguageCodeChanged: widget.onLanguageCodeChanged,
         availableLanguages: widget.availableLanguages,
+        onRefresh: () => unawaited(_refresh()),
         appVersion: widget.appVersion,
       ),
       body: _buildBody(context),
@@ -348,6 +349,7 @@ class _AppDrawer extends StatelessWidget {
     required this.languageCode,
     required this.onLanguageCodeChanged,
     required this.availableLanguages,
+    required this.onRefresh,
     required this.appVersion,
   });
 
@@ -356,6 +358,7 @@ class _AppDrawer extends StatelessWidget {
   final String languageCode;
   final ValueChanged<String> onLanguageCodeChanged;
   final List<LanguageOption> availableLanguages;
+  final VoidCallback onRefresh;
   final String? appVersion;
 
   @override
@@ -382,6 +385,15 @@ class _AppDrawer extends StatelessWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: <Widget>[
+                  ListTile(
+                    leading: const Icon(Icons.refresh),
+                    title: Text(localizations.refreshAction),
+                    onTap: () {
+                      onRefresh();
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  const Divider(),
                   _ThemeModeTile(
                     mode: ThemeMode.system,
                     icon: Icons.brightness_auto_outlined,
