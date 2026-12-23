@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' as intl;
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_he.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_ro.dart';
 
 // ignore_for_file: type=lint
@@ -96,6 +97,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('he'),
+    Locale('pt'),
     Locale('ro'),
   ];
 
@@ -2463,7 +2465,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'he', 'ro'].contains(locale.languageCode);
+      <String>['en', 'es', 'he', 'pt', 'ro'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2478,6 +2480,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEs();
     case 'he':
       return AppLocalizationsHe();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'ro':
       return AppLocalizationsRo();
   }
