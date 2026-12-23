@@ -28,10 +28,16 @@ class ConnectivityDashboardPage extends StatefulWidget {
     super.key,
     this.connectivityService = const ConnectivityService(),
     this.externalIpService = const ExternalIpService(),
+    required this.themeMode,
+    required this.onThemeModeChanged,
+    this.appVersion,
   });
 
   final ConnectivityService connectivityService;
   final ExternalIpService externalIpService;
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
+  final String? appVersion;
 
   @override
   State<ConnectivityDashboardPage> createState() =>
@@ -190,10 +196,30 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.appTitle)),
+      appBar: AppBar(),
+      drawer: _AppDrawer(
+        themeMode: widget.themeMode,
+        onThemeModeChanged: widget.onThemeModeChanged,
+        appVersion: widget.appVersion,
+      ),
       body: _buildBody(context),
+    );
+  }
+
+  /// Smaller app title inside the scrollable content so it scrolls away.
+  Widget _buildAppHeader(BuildContext context) {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
+      child: Text(
+        localizations.appTitle,
+        style: theme.textTheme.titleMedium?.copyWith(
+          color: theme.colorScheme.primary,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 
@@ -203,7 +229,15 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
     final AppLocalizations localizations = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
     if (_isLoading && _snapshot == null) {
-      return const Center(child: CircularProgressIndicator());
+      return Column(
+        children: <Widget>[
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _buildAppHeader(context),
+          ),
+          const Expanded(child: Center(child: CircularProgressIndicator())),
+        ],
+      );
     }
 
     final ConnectivitySnapshot? snapshot = _snapshot;
@@ -213,6 +247,7 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           children: <Widget>[
+            _buildAppHeader(context),
             SizedBox(height: MediaQuery.sizeOf(context).height * 0.25),
             Padding(
               padding: const EdgeInsets.all(24),
@@ -236,6 +271,7 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(top: 8, bottom: 24),
         children: <Widget>[
+          _buildAppHeader(context),
           if (_loadError != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
@@ -291,6 +327,116 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AppDrawer extends StatelessWidget {
+  const _AppDrawer({
+    required this.themeMode,
+    required this.onThemeModeChanged,
+    required this.appVersion,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
+  final String? appVersion;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final String version = appVersion ?? localizations.notAvailable;
+    return Drawer(
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Text(
+                localizations.appearanceTitle,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: <Widget>[
+                  _ThemeModeTile(
+                    mode: ThemeMode.system,
+                    icon: Icons.brightness_auto_outlined,
+                    label: localizations.themeSystem,
+                    selected: themeMode == ThemeMode.system,
+                    onThemeModeChanged: onThemeModeChanged,
+                  ),
+                  _ThemeModeTile(
+                    mode: ThemeMode.light,
+                    icon: Icons.light_mode_outlined,
+                    label: localizations.themeLight,
+                    selected: themeMode == ThemeMode.light,
+                    onThemeModeChanged: onThemeModeChanged,
+                  ),
+                  _ThemeModeTile(
+                    mode: ThemeMode.dark,
+                    icon: Icons.dark_mode_outlined,
+                    label: localizations.themeDark,
+                    selected: themeMode == ThemeMode.dark,
+                    onThemeModeChanged: onThemeModeChanged,
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                localizations.versionValue(version),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ThemeModeTile extends StatelessWidget {
+  const _ThemeModeTile({
+    required this.mode,
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onThemeModeChanged,
+  });
+
+  final ThemeMode mode;
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(label),
+      trailing: selected
+          ? Icon(Icons.check, color: theme.colorScheme.primary)
+          : null,
+      selected: selected,
+      onTap: () {
+        onThemeModeChanged(mode);
+        Navigator.of(context).pop();
+      },
     );
   }
 }

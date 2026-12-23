@@ -38,10 +38,12 @@ flutter test test/widget_test.dart -r expanded
 | --- | --- |
 | `test/connectivity_models_test.dart` | Parsing a complete native snapshot map, safe defaults for an empty map, ignoring wrong types without throwing, ordering of lists, permission helper getters. |
 | `test/connectivity_service_test.dart` | The Dart method channel wrapper: method names, arguments, non-string map keys, non-map replies, permission result defaults, opening settings. Uses a mock channel handler. |
+| `test/app_settings_service_test.dart` | Theme-mode token mapping, saving each mode, and reading the native app version through a mock channel handler. |
+| `test/detail_widgets_test.dart` | Zebra parity gives even and odd detail rows different background colors. |
 | `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM type/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
 | `test/value_formatting_test.dart` | Decimal formatting, joining non-empty lines, timestamp and refresh-time formatting with the active localization. |
 | `test/external_ip_service_test.dart` | The fixed IPv4/IPv6 endpoints and headers, separate family failures, wrong-family addresses, bad JSON shapes, thrown network errors. Uses `HttpOverrides` with a fake HTTP client, so the real service runs unchanged. |
-| `test/widget_test.dart` | Full dashboard rendering, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
+| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer theme selection/saved mode/version, tap-to-explain labels and values, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
 
 Shared test helpers:
 
@@ -57,6 +59,9 @@ Shared test helpers:
 - Real Android APIs and the Kotlin code. There is no instrumented Android test
   setup in this repository, and tests here do not execute the `android/` code.
 - Real permission dialogs, real GNSS hardware, real Wi-Fi/Bluetooth/SIM data.
+- Real Android `SharedPreferences` persistence and package-manager version
+  lookup (the Dart side is tested with a mocked channel; check persistence in
+  the manual checklist).
 - Real `ipify.org` responses (only HTTP behavior is tested with fakes).
 
 The Kotlin bug fixes in [BUG_FIX_EXAMPLES.md](BUG_FIX_EXAMPLES.md) are verified
@@ -72,7 +77,17 @@ and Bluetooth available. Some rows need other conditions noted below.
 
 ### Basic UI
 
-- [ ] App opens without crashing; title shows **AndoConn**.
+- [ ] App opens without crashing; a smaller **AndoConn** title sits at the top of
+      the scrolling content and scrolls away when you scroll down.
+- [ ] The three-line menu opens a drawer with **System default / Light / Dark**
+      and the app version at the bottom. Choosing a mode applies it, closes the
+      drawer, and survives closing and reopening the app. Menu options match the
+      system light/dark setting when **System default** is selected.
+- [ ] Detail labels and technical values (for example LTE, 5G NR, Wi-Fi
+      standard, security, SIM state) are underlined; tapping one opens a dialog
+      with a plain-language explanation, and **Close** dismisses it.
+- [ ] Groups and the rows inside them show alternating background shades so
+      even and odd lines are distinct in both light and dark modes.
 - [ ] All seven cards are visible when scrolling: Overview, Interfaces IP &
       DNS, Wi-Fi, Cellular & SIM, Bluetooth, Location & GPS, External IP.
 - [ ] Each card starts expanded; tapping its title collapses it; tapping again

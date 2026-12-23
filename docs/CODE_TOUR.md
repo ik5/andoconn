@@ -50,6 +50,9 @@ sets up the method channel `com.linesip.andoconn/connectivity`:
 | `getSnapshot` | none | One snapshot map from `ConnectivitySnapshotReader.readSnapshot()` |
 | `requestPermission` | `{"group": "location" \| "phoneState" \| "bluetoothConnect"}` | `true` if all requested permissions are granted |
 | `openAppSettings` | none | Opens this app's Android settings screen |
+| `getThemeMode` | none | Saved `"system"`, `"light"`, or `"dark"` choice from `SharedPreferences` |
+| `setThemeMode` | `{"mode": "system" \| "light" \| "dark"}` | Saves the choice in `SharedPreferences` |
+| `getAppVersion` | none | Android version name for the drawer footer |
 
 It also forwards `onResume`, `onPause`, and permission results to the reader so
 GNSS satellite updates stop when the app is not visible and restart when it
@@ -109,10 +112,16 @@ unregisters and clears cached counts.
 
 ### `lib/main.dart`
 
-`AndoConnApp` sets up the Material 3 light/dark themes (following the system),
-localization delegates, and the single dashboard page. Both services are
-constructor parameters with production defaults, which is how tests inject
-fakes.
+`AndoConnApp` is a stateful root that loads the saved theme mode and app version
+through `AppSettingsService`, applies the Material 3 light/dark themes, wires
+localization delegates, and hosts the dashboard page. The connectivity,
+external IP, and settings services are constructor parameters with production
+defaults, so tests can inject fakes.
+
+### `lib/settings/app_settings_service.dart`
+
+Small method-channel wrapper for `getThemeMode`, `setThemeMode`, and
+`getAppVersion`, using the same native channel as the connectivity service.
 
 ### `lib/connectivity/connectivity_models.dart`
 
@@ -152,7 +161,9 @@ The only stateful screen. Responsibilities:
 - ignores stale responses using a request generation counter;
 - requests permissions (one at a time) and refreshes afterward;
 - refreshes after returning from the background;
-- runs the external IP lookup only when the button calls it.
+- runs the external IP lookup only when the button calls it;
+- hosts the hamburger drawer for theme mode and version, and keeps the app name
+  in the scrolling content instead of a persistent app bar title.
 
 ### `lib/ui/sections/`
 
@@ -175,7 +186,17 @@ load data themselves.
 
 Shared visual pieces: `SectionCard` (collapsible `ExpansionTile` card),
 `DetailGroup` (group heading), `DetailRow` (label + value, showing localized
-"Not available" for `null`), `MutedText`, and `PermissionNotice`.
+"Not available" for `null`), `MutedText`, and `PermissionNotice`. `ZebraScope`
+passes even/odd parity so `DetailGroup` and `DetailRow` can apply alternating
+background shades. Rows also make recognised labels and technical values
+tappable, opening the explanation dialog from `lib/ui/glossary.dart`.
+
+### `lib/ui/glossary.dart`
+
+Plain-language explanations for dashboard labels and technical values (network
+types such as LTE and 5G NR, Wi-Fi bands/standards/security, SIM/data states,
+Bluetooth types/profiles, GNSS constellations, location terms, and address
+fields). The descriptions live in `lib/l10n/app_en.arb`.
 
 ### `lib/ui/localized_values.dart`
 
@@ -199,7 +220,8 @@ use `AppLocalizations.of(context).yourKey`. To add another language, add
 
 See [TESTING.md](TESTING.md). Test helpers live in `test/support/`:
 `sample_snapshot.dart` builds a realistic native map, and `fake_services.dart`
-provides controllable `ConnectivityService` and `ExternalIpService` stand-ins.
+provides controllable `ConnectivityService`, `ExternalIpService`, and
+`AppSettingsService` stand-ins.
 
 ## Rules of thumb when changing things
 

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:andoconn/connectivity/connectivity_models.dart';
 import 'package:andoconn/connectivity/connectivity_service.dart';
 import 'package:andoconn/connectivity/external_ip_service.dart';
+import 'package:andoconn/settings/app_settings_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Controllable stand-in for the Android method channel wrapper.
 class FakeConnectivityService extends ConnectivityService {
@@ -38,6 +40,40 @@ class FakeConnectivityService extends ConnectivityService {
   @override
   Future<void> openAppSettings() async {
     openSettingsCount += 1;
+  }
+}
+
+/// Controllable stand-in for the native app settings channel.
+class FakeAppSettingsService extends AppSettingsService {
+  FakeAppSettingsService({
+    this.themeMode = ThemeMode.system,
+    this.appVersion = '1.0.0',
+    this.loadError,
+  });
+
+  ThemeMode themeMode;
+  String? appVersion;
+  Object? loadError;
+  final List<ThemeMode> savedThemeModes = <ThemeMode>[];
+
+  @override
+  Future<ThemeMode> loadThemeMode() async {
+    final Object? error = loadError;
+    if (error != null) {
+      throw error;
+    }
+    return themeMode;
+  }
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    savedThemeModes.add(mode);
+    themeMode = mode;
+  }
+
+  @override
+  Future<String?> loadAppVersion() async {
+    return appVersion;
   }
 }
 

@@ -16,6 +16,8 @@ or Bluetooth devices. The only actions a user can take are:
 
 - pull down to refresh the snapshot;
 - expand or collapse a section;
+- open the menu to choose System default, Light, or Dark appearance;
+- tap an underlined label or technical value to read its explanation;
 - answer Android permission prompts;
 - open Android's settings page for the app;
 - press **Check external IP** to query `ipify.org`.

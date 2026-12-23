@@ -19,6 +19,8 @@ import io.flutter.plugin.common.MethodChannel
  * - `getSnapshot` returns the latest [ConnectivitySnapshotReader.readSnapshot] map.
  * - `requestPermission` shows Android's runtime permission dialog for a named group.
  * - `openAppSettings` opens this app's system settings page.
+ * - `getThemeMode` / `setThemeMode` read and save the system/light/dark choice.
+ * - `getAppVersion` returns the Android version name shown in the drawer.
  *
  * It also forwards resume/pause and permission-result events to
  * [ConnectivitySnapshotReader] so GNSS callbacks follow the activity lifecycle.
@@ -60,6 +62,21 @@ class MainActivity : FlutterActivity() {
                     openAppSettings()
                     result.success(null)
                 }
+                "getThemeMode" -> result.success(readThemeMode())
+                "setThemeMode" -> {
+                    val mode = call.argument<String>("mode")
+                    if (mode != null && mode in THEME_MODES) {
+                        saveThemeMode(mode)
+                        result.success(null)
+                    } else {
+                        result.error(
+                            "INVALID_ARGUMENT",
+                            "Unknown theme mode: $mode",
+                            null,
+                        )
+                    }
+                }
+                "getAppVersion" -> result.success(readAppVersion())
                 else -> result.notImplemented()
             }
         }
@@ -168,8 +185,43 @@ class MainActivity : FlutterActivity() {
         startActivity(intent)
     }
 
+    private fun readThemeMode(): String {
+        val savedMode = getSharedPreferences(PREFERENCES_NAME, MODE_PRIVATE)
+            .getString(THEME_MODE_KEY, THEME_MODE_SYSTEM)
+        return if (savedMode != null && savedMode in THEME_MODES) {
+            savedMode
+        } else {
+            THEME_MODE_SYSTEM
+        }
+    }
+
+    private fun saveThemeMode(mode: String) {
+        getSharedPreferences(PREFERENCES_NAME, MODE_PRIVATE)
+            .edit()
+            .putString(THEME_MODE_KEY, mode)
+            .apply()
+    }
+
+    private fun readAppVersion(): String? {
+        return try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (exception: Exception) {
+            null
+        }
+    }
+
     companion object {
         private const val CONNECTIVITY_CHANNEL = "com.linesip.andoconn/connectivity"
         private const val PERMISSION_REQUEST_CODE = 4721
+        private const val PREFERENCES_NAME = "andoconn_preferences"
+        private const val THEME_MODE_KEY = "theme_mode"
+        private const val THEME_MODE_SYSTEM = "system"
+        private const val THEME_MODE_LIGHT = "light"
+        private const val THEME_MODE_DARK = "dark"
+        private val THEME_MODES = setOf(
+            THEME_MODE_SYSTEM,
+            THEME_MODE_LIGHT,
+            THEME_MODE_DARK,
+        )
     }
 }

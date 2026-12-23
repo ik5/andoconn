@@ -13,11 +13,13 @@ Future<void> _pumpApp(
   WidgetTester tester, {
   required FakeConnectivityService connectivityService,
   FakeExternalIpService? externalIpService,
+  FakeAppSettingsService? appSettingsService,
 }) async {
   await tester.pumpWidget(
     AndoConnApp(
       connectivityService: connectivityService,
       externalIpService: externalIpService ?? FakeExternalIpService(),
+      appSettingsService: appSettingsService ?? FakeAppSettingsService(),
     ),
   );
   await tester.pumpAndSettle();
@@ -590,5 +592,100 @@ void main() {
     expect(find.text('No SIM information available'), findsOneWidget);
     await _scrollToText(tester, 'External IP');
     expect(find.text('Not checked yet'), findsOneWidget);
+  });
+
+  testWidgets('app title is in the scroll view and scrolls away', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+    );
+
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.text('AndoConn')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(ListView).first,
+        matching: find.text('AndoConn'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, -1200));
+    await tester.pumpAndSettle();
+    expect(find.text('AndoConn'), findsNothing);
+  });
+
+  testWidgets('drawer chooses and saves the theme and shows the version', (
+    WidgetTester tester,
+  ) async {
+    final FakeAppSettingsService settings = FakeAppSettingsService(
+      themeMode: ThemeMode.dark,
+      appVersion: '1.0.0',
+    );
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+      appSettingsService: settings,
+    );
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('System default'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Dark'), findsOneWidget);
+    expect(find.text('Version 1.0.0'), findsOneWidget);
+
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+
+    expect(settings.savedThemeModes, <ThemeMode>[ThemeMode.light]);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.light,
+    );
+    expect(find.text('Appearance'), findsNothing);
+  });
+
+  testWidgets('technical values and row labels show glossary explanations', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+    );
+
+    await _scrollToText(tester, 'LTE');
+    await tester.tap(find.text('LTE'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('LTE (Long Term Evolution) is the 4G cellular standard.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('LTE (Long Term Evolution) is the 4G cellular standard.'),
+      findsNothing,
+    );
+
+    await _scrollToText(tester, 'SIM type');
+    await tester.tap(find.text('SIM type'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Whether Android reports this subscription'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
   });
 }

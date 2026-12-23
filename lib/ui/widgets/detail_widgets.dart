@@ -1,6 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../glossary.dart';
+
+/// Shares the even/odd zebra parity with nested rows and groups.
+class ZebraScope extends InheritedWidget {
+  const ZebraScope({super.key, required this.isOdd, required super.child});
+
+  final bool isOdd;
+
+  static bool? maybeIsOdd(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<ZebraScope>()?.isOdd;
+  }
+
+  @override
+  bool updateShouldNotify(ZebraScope oldWidget) => oldWidget.isOdd != isOdd;
+}
 
 /// Shared building blocks for the grouped dashboard.
 ///
@@ -49,9 +64,28 @@ class SectionCard extends StatelessWidget {
         ),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        children: children,
+        children: _buildStripedChildren(children),
       ),
     );
+  }
+
+  static List<Widget> _buildStripedChildren(List<Widget> children) {
+    final List<Widget> stripedChildren = <Widget>[];
+    int stripeIndex = 0;
+    for (final Widget child in children) {
+      final bool consumesStripe =
+          child is! PermissionNotice &&
+          child is! MutedText &&
+          child is! SizedBox &&
+          child is! Align;
+      stripedChildren.add(
+        ZebraScope(isOdd: consumesStripe && stripeIndex.isOdd, child: child),
+      );
+      if (consumesStripe) {
+        stripeIndex += 1;
+      }
+    }
+    return stripedChildren;
   }
 }
 
@@ -65,8 +99,28 @@ class DetailGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+    final bool isOddGroup = ZebraScope.maybeIsOdd(context) ?? false;
+    final Color groupColor = isOddGroup
+        ? theme.colorScheme.primaryContainer.withValues(alpha: 0.28)
+        : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.34);
+    final List<Widget> stripedChildren = <Widget>[];
+    int stripeIndex = 0;
+    for (final Widget child in children) {
+      final bool consumesStripe = child is! MutedText && child is! SizedBox;
+      stripedChildren.add(
+        ZebraScope(isOdd: consumesStripe && stripeIndex.isOdd, child: child),
+      );
+      if (consumesStripe) {
+        stripeIndex += 1;
+      }
+    }
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+      decoration: BoxDecoration(
+        color: groupColor,
+        borderRadius: BorderRadius.circular(10),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -78,7 +132,7 @@ class DetailGroup extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          ...children,
+          ...stripedChildren,
         ],
       ),
     );
@@ -97,32 +151,74 @@ class DetailRow extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final AppLocalizations localizations = AppLocalizations.of(context);
     final String? displayedValue = value;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+    final bool isOddRow = ZebraScope.maybeIsOdd(context) ?? false;
+
+    final TextStyle? labelStyle = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final String? labelDescription = glossaryDescriptionForLabel(
+      localizations,
+      label,
+    );
+    final Widget labelText = labelDescription == null
+        ? Text(label, style: labelStyle)
+        : InkWell(
+            onTap: () => showGlossaryDialog(
+              context,
+              title: label,
+              description: labelDescription,
+            ),
+            borderRadius: BorderRadius.circular(4),
+            child: Text(
+              label,
+              style: labelStyle?.copyWith(
+                decoration: TextDecoration.underline,
+                decorationStyle: TextDecorationStyle.dotted,
+              ),
+            ),
+          );
+
+    final TextStyle? valueStyle = theme.textTheme.bodyMedium?.copyWith(
+      color: displayedValue == null
+          ? theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)
+          : null,
+    );
+    final String? valueDescription = displayedValue == null
+        ? null
+        : glossaryDescriptionForValue(localizations, displayedValue);
+    final String displayedText = displayedValue ?? localizations.notAvailable;
+    final Widget valueText = valueDescription == null
+        ? Text(displayedText, style: valueStyle)
+        : InkWell(
+            onTap: () => showGlossaryDialog(
+              context,
+              title: displayedValue!,
+              description: valueDescription,
+            ),
+            borderRadius: BorderRadius.circular(4),
+            child: Text(
+              displayedText,
+              style: valueStyle?.copyWith(
+                decoration: TextDecoration.underline,
+                decorationStyle: TextDecorationStyle.dotted,
+              ),
+            ),
+          );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: isOddRow
+            ? theme.colorScheme.secondaryContainer.withValues(alpha: 0.42)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(6),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Expanded(
-            flex: 5,
-            child: Text(
-              label,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
+          Expanded(flex: 5, child: labelText),
           const SizedBox(width: 12),
-          Expanded(
-            flex: 6,
-            child: Text(
-              displayedValue ?? localizations.notAvailable,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: displayedValue == null
-                    ? theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)
-                    : null,
-              ),
-            ),
-          ),
+          Expanded(flex: 6, child: valueText),
         ],
       ),
     );
