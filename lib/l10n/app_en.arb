@@ -286,7 +286,7 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "languageTitle": "Language",
-  "languageDirectionNote": "Hebrew and Arabic switch the layout to right-to-left. Interface text stays English until translations are added.",
+  "languageDirectionNote": "Right-to-left languages switch the layout direction.",
   "versionValue": "Version {version}",
   "@versionValue": {
     "placeholders": {

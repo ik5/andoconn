@@ -98,3 +98,12 @@ TextDirection textDirectionForLanguageCode(String? code) {
       ? TextDirection.rtl
       : TextDirection.ltr;
 }
+
+/// The Flutter locale for a saved language code (`pt_BR` -> `pt_BR`).
+Locale localeForLanguageCode(String? code) {
+  final List<String> codeParts = languageOptionForCode(code).code.split('_');
+  if (codeParts.length > 1) {
+    return Locale(codeParts[0], codeParts[1]);
+  }
+  return Locale(codeParts[0]);
+}

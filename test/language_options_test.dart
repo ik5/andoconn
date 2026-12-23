@@ -21,6 +21,14 @@ void main() {
     },
   );
 
+  test('localeForLanguageCode keeps regional variants', () {
+    expect(localeForLanguageCode('en'), const Locale('en'));
+    expect(localeForLanguageCode('he'), const Locale('he'));
+    expect(localeForLanguageCode('pt'), const Locale('pt'));
+    expect(localeForLanguageCode('pt_BR'), const Locale('pt', 'BR'));
+    expect(localeForLanguageCode(null), const Locale('en'));
+  });
+
   test('availableLanguageOptions keeps only supported locales', () {
     List<String> availableCodes(List<Locale> supportedLocales) {
       return availableLanguageOptions(supportedLocales)

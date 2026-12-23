@@ -690,7 +690,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageDirectionNote =>
-      'Hebrew and Arabic switch the layout to right-to-left. Interface text stays English until translations are added.';
+      'Right-to-left languages switch the layout direction.';
 
   @override
   String versionValue(String version) {
