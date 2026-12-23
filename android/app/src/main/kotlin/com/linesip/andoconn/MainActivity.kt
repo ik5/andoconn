@@ -257,6 +257,16 @@ class MainActivity : FlutterActivity() {
         )
         private const val LANGUAGE_CODE_KEY = "language_code"
         private const val LANGUAGE_CODE_ENGLISH = "en"
-        private val LANGUAGE_CODES = setOf("en", "he", "ar")
+        private val LANGUAGE_CODES = setOf(
+            "en",
+            "he",
+            "ar",
+            "es",
+            "ro",
+            "pt",
+            "pt_BR",
+            "ru",
+            "uk",
+        )
     }
 }

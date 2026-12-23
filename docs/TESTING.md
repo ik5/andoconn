@@ -85,11 +85,10 @@ and Bluetooth available. Some rows need other conditions noted below.
       drawer, and survives closing and reopening the app. Menu options match the
       system light/dark setting when **System default** is selected.
 - [ ] The drawer also has a **Language** list. It shows only languages that
-      have translations: today that means **English** only, with no Hebrew or
-      Arabic entry. Once a translation ARB file is added, its language appears
-      here; choosing a right-to-left one (עברית or العربية) mirrors the layout
-      (drawer, cards, rows, dialogs) and choosing English restores
-      left-to-right. The choice survives closing and reopening the app.
+      have translations (the ARB files under `lib/l10n/`). Choosing a language
+      switches the interface text and, for right-to-left languages, mirrors the
+      layout (drawer, cards, rows, dialogs). The choice survives closing and
+      reopening the app.
 - [ ] Detail labels and technical values (for example LTE, 5G NR, Wi-Fi
       standard, security, SIM state) are underlined; tapping one opens a dialog
       with a plain-language explanation, and **Close** dismisses it.

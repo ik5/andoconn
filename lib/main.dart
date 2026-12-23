@@ -136,10 +136,11 @@ class _AndoConnAppState extends State<AndoConnApp> {
       theme: ThemeData(colorScheme: lightColorScheme, useMaterial3: true),
       darkTheme: ThemeData(colorScheme: darkColorScheme, useMaterial3: true),
       themeMode: _themeMode,
+      locale: localeForLanguageCode(_languageCode),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: widget.supportedLocales,
-      // The English localization stays active because no translations exist
-      // yet, but the saved language choice still decides layout direction.
+      // The chosen locale provides the translated text; this explicit
+      // Directionality also covers languages whose translation is missing.
       builder: (BuildContext context, Widget? child) {
         return Directionality(
           textDirection: textDirectionForLanguageCode(_languageCode),

@@ -139,7 +139,7 @@ channel as the connectivity service.
 ### `lib/settings/language_options.dart`
 
 The selectable languages (`LanguageOption`: stable code, native name, RTL flag),
-the default code, `textDirectionForLanguageCode`, and
+the default code, `textDirectionForLanguageCode`, `localeForLanguageCode`, and
 `availableLanguageOptions`, which filters the list against the generated
 supported locales so untranslated languages are never displayed. Adding a
 language later means one entry here, a matching code in `MainActivity`'s

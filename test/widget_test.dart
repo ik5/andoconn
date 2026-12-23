@@ -715,6 +715,7 @@ void main() {
     await _pumpApp(
       tester,
       connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+      supportedLocales: <Locale>[Locale('en')],
     );
 
     await tester.tap(find.byIcon(Icons.menu));
@@ -723,10 +724,7 @@ void main() {
     expect(find.text('English'), findsOneWidget);
     expect(find.text('עברית'), findsNothing);
     expect(find.text('العربية'), findsNothing);
-    expect(
-      find.textContaining('Hebrew and Arabic switch the layout'),
-      findsNothing,
-    );
+    expect(find.textContaining('Right-to-left languages'), findsNothing);
   });
 
   testWidgets('language selection switches direction and is saved', (
@@ -750,19 +748,17 @@ void main() {
     expect(find.text('English'), findsOneWidget);
     expect(find.text('עברית'), findsOneWidget);
     expect(find.text('العربية'), findsNothing);
-    expect(
-      find.textContaining('Hebrew and Arabic switch the layout'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Right-to-left languages'), findsOneWidget);
 
     await tester.tap(find.text('עברית'));
     await tester.pumpAndSettle();
 
     expect(settings.savedLanguageCodes, <String>['he']);
     expect(
-      Directionality.of(tester.element(find.text('Overview'))),
+      Directionality.of(tester.element(find.byType(Scaffold).first)),
       TextDirection.rtl,
     );
+    expect(find.text('סקירה'), findsOneWidget);
     expect(find.text('Language'), findsNothing);
   });
 
@@ -782,9 +778,10 @@ void main() {
       );
 
       expect(
-        Directionality.of(tester.element(find.text('Overview'))),
+        Directionality.of(tester.element(find.byType(Scaffold).first)),
         TextDirection.rtl,
       );
+      expect(find.text('סקירה'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pumpAndSettle();
@@ -793,9 +790,10 @@ void main() {
 
       expect(settings.savedLanguageCodes, <String>['en']);
       expect(
-        Directionality.of(tester.element(find.text('Overview'))),
+        Directionality.of(tester.element(find.byType(Scaffold).first)),
         TextDirection.ltr,
       );
+      expect(find.text('Overview'), findsOneWidget);
     },
   );
 
@@ -809,6 +807,7 @@ void main() {
       tester,
       connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
       appSettingsService: settings,
+      supportedLocales: <Locale>[Locale('en')],
     );
 
     expect(
