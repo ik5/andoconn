@@ -52,8 +52,10 @@ class AddressesSection extends StatelessWidget {
           )
         else ...<Widget>[
           if (upOrUnknownInterfaces.isNotEmpty)
-            DetailGroup(
-              title: localizations.networkInterfacesGroupTitle,
+            CollapsibleDetailGroup(
+              title: localizations.networkInterfacesGroupTitleCount(
+                upOrUnknownInterfaces.length,
+              ),
               children: <Widget>[
                 for (final NetworkInterfaceSnapshot networkInterface
                     in upOrUnknownInterfaces)

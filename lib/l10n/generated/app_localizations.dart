@@ -259,6 +259,12 @@ abstract class AppLocalizations {
   /// **'Network interfaces'**
   String get networkInterfacesGroupTitle;
 
+  /// No description provided for @networkInterfacesGroupTitleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Network interfaces ({count})'**
+  String networkInterfacesGroupTitleCount(int count);
+
   /// No description provided for @downNetworkInterfacesGroupTitle.
   ///
   /// In en, this message translates to:

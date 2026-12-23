@@ -833,6 +833,22 @@ void main() {
     expect(find.text('eth0'), findsOneWidget);
   });
 
+  testWidgets('up network interfaces are counted and collapsed by default', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+    );
+
+    await _scrollToText(tester, 'Network interfaces (1)');
+    expect(find.text('192.168.1.23'), findsNothing);
+
+    await tester.tap(find.text('Network interfaces (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('192.168.1.23'), findsOneWidget);
+  });
+
   testWidgets('drawer refresh reloads connectivity data and closes', (
     WidgetTester tester,
   ) async {

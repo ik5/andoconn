@@ -104,6 +104,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkInterfacesGroupTitle => 'Network interfaces';
 
   @override
+  String networkInterfacesGroupTitleCount(int count) {
+    return 'Network interfaces ($count)';
+  }
+
+  @override
   String downNetworkInterfacesGroupTitle(int count) {
     return 'Down network interfaces ($count)';
   }

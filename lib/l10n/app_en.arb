@@ -63,6 +63,14 @@
   },
   "defaultNetworkGroupTitle": "Default network",
   "networkInterfacesGroupTitle": "Network interfaces",
+  "networkInterfacesGroupTitleCount": "Network interfaces ({count})",
+  "@networkInterfacesGroupTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "downNetworkInterfacesGroupTitle": "Down network interfaces ({count})",
   "@downNetworkInterfacesGroupTitle": {
     "placeholders": {
