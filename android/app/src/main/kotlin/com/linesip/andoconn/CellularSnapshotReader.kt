@@ -117,9 +117,14 @@ class CellularSnapshotReader(private val context: Context) {
         } catch (exception: Exception) {
             null
         }
-        val signalStrength: SignalStrength? = try {
-            effectiveTelephony.signalStrength
-        } catch (exception: Exception) {
+        // TelephonyManager.getSignalStrength() was added in Android 9 (API 28).
+        val signalStrength: SignalStrength? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                effectiveTelephony.signalStrength
+            } catch (exception: Exception) {
+                null
+            }
+        } else {
             null
         }
         val signalStrengthDbm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -134,8 +139,9 @@ class CellularSnapshotReader(private val context: Context) {
         } else {
             null
         }
+        // SubscriptionInfo.getMccString()/getMncString() were added in API 29.
         val mobileCountryCode = try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 subscriptionInfo.mccString
             } else {
                 subscriptionInfo.mcc.takeIf { it in 0..999 }?.toString()
@@ -144,7 +150,7 @@ class CellularSnapshotReader(private val context: Context) {
             null
         }
         val mobileNetworkCode = try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 subscriptionInfo.mncString
             } else {
                 subscriptionInfo.mnc.takeIf { it in 0..999 }?.toString()
