@@ -111,6 +111,8 @@
   "privateDnsLabel": "Private DNS active",
   "privateDnsHostnameLabel": "Private DNS hostname",
   "httpProxyLabel": "HTTP proxy",
+  "downstreamBandwidthLabel": "Downstream bandwidth (kbps)",
+  "upstreamBandwidthLabel": "Upstream bandwidth (kbps)",
   "interfaceUpLabel": "Up",
   "interfaceMtuLabel": "MTU",
   "interfaceAddressesLabel": "Addresses",
@@ -457,5 +459,7 @@
   "glossaryTelephonyHardware": "Whether this device has cellular telephony hardware. When No, SIM and mobile-data rows stay Not available.",
   "glossaryBluetoothHardware": "Whether this device has Bluetooth hardware.",
   "glossaryGpsHardware": "Whether this device has GPS (satellite positioning) hardware.",
-  "glossaryEsimCapable": "Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier."
+  "glossaryEsimCapable": "Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.",
+  "glossaryDownstreamBandwidth": "Android's estimated downstream (download) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.",
+  "glossaryUpstreamBandwidth": "Android's estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test."
 }

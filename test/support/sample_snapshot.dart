@@ -33,6 +33,8 @@ Map<String, Object?> sampleSnapshotMap({
     'privateDnsActive': false,
     'privateDnsHostname': null,
     'httpProxy': null,
+    'downstreamBandwidthKbps': 866000,
+    'upstreamBandwidthKbps': 433000,
   };
 
   return <String, Object?>{

@@ -210,6 +210,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get httpProxyLabel => 'HTTP proxy';
 
   @override
+  String get downstreamBandwidthLabel => 'Downstream bandwidth (kbps)';
+
+  @override
+  String get upstreamBandwidthLabel => 'Upstream bandwidth (kbps)';
+
+  @override
   String get interfaceUpLabel => 'Up';
 
   @override
@@ -1346,4 +1352,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get glossaryEsimCapable =>
       'Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.';
+
+  @override
+  String get glossaryDownstreamBandwidth =>
+      'Android\'s estimated downstream (download) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.';
+
+  @override
+  String get glossaryUpstreamBandwidth =>
+      'Android\'s estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.';
 }

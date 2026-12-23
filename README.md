@@ -26,9 +26,9 @@ cover building, installing, debugging, testing, and how the pieces fit together.
   data subscription and SIM, Android version/API level, security patch, and
   device feature support (Wi-Fi, cellular, Bluetooth, GPS, eSIM).
 - **Interfaces, IP & DNS**: active network capabilities, link addresses, routes,
-  DNS servers, search domains, private DNS, HTTP proxy, and network interfaces
-  (interface groups are counted and collapsed by default; down interfaces have
-  their own collapsed subgroup).
+  DNS servers, search domains, private DNS, HTTP proxy, bandwidth estimates, and
+  network interfaces (interface groups are counted and collapsed by default;
+  down interfaces have their own collapsed subgroup).
 - **Wi-Fi**: current connection state, SSID, signal strength, link speeds,
   frequency, channel, band, standard, and security type when exposed by Android.
 - **Cellular & SIM**: mobile data state and per-SIM details exposed by Android,

@@ -41,6 +41,10 @@ String? glossaryDescriptionForLabel(
     localizations.privateDnsHostnameLabel:
         localizations.glossaryPrivateDnsHostname,
     localizations.httpProxyLabel: localizations.glossaryHttpProxy,
+    localizations.downstreamBandwidthLabel:
+        localizations.glossaryDownstreamBandwidth,
+    localizations.upstreamBandwidthLabel:
+        localizations.glossaryUpstreamBandwidth,
     localizations.interfaceUpLabel: localizations.glossaryInterfaceUp,
     localizations.interfaceMtuLabel: localizations.glossaryMtu,
     localizations.interfaceAddressesLabel:

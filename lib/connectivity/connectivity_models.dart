@@ -252,6 +252,8 @@ class NetworkSnapshot {
     required this.privateDnsActive,
     required this.privateDnsHostname,
     required this.httpProxy,
+    required this.downstreamBandwidthKbps,
+    required this.upstreamBandwidthKbps,
   });
 
   final bool isDefault;
@@ -268,6 +270,8 @@ class NetworkSnapshot {
   final bool? privateDnsActive;
   final String? privateDnsHostname;
   final String? httpProxy;
+  final int? downstreamBandwidthKbps;
+  final int? upstreamBandwidthKbps;
 
   factory NetworkSnapshot.fromMap(Map<String, dynamic> map) {
     return NetworkSnapshot(
@@ -287,6 +291,8 @@ class NetworkSnapshot {
       privateDnsActive: _boolOrNull(map['privateDnsActive']),
       privateDnsHostname: _stringOrNull(map['privateDnsHostname']),
       httpProxy: _stringOrNull(map['httpProxy']),
+      downstreamBandwidthKbps: _intOrNull(map['downstreamBandwidthKbps']),
+      upstreamBandwidthKbps: _intOrNull(map['upstreamBandwidthKbps']),
     );
   }
 }

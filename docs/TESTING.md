@@ -111,7 +111,8 @@ and Bluetooth available. Some rows need other conditions noted below.
 ### Overview and Interfaces, IP & DNS
 
 - [ ] Default network shows the active transport(s) (Wi-Fi or Cellular, etc.),
-      interface name, local addresses, routes, DNS servers, search domains.
+      interface name, local addresses, routes, DNS servers, search domains, and
+      Android's estimated downstream/upstream bandwidth in kbps.
 - [ ] Overview shows the Android version, API level, and security patch of the
       device. **Device features** lists Wi-Fi/cellular/Bluetooth/GPS hardware and
       eSIM capability (eSIM shows **Not available** below Android 9). On a

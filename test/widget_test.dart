@@ -76,6 +76,9 @@ void main() {
     expect(find.text('192.168.1.1'), findsWidgets);
     expect(find.text('lan'), findsOneWidget);
     expect(find.text('wlan0'), findsWidgets);
+    await _scrollToText(tester, 'Downstream bandwidth (kbps)');
+    expect(find.text('866000'), findsOneWidget);
+    expect(find.text('433000'), findsOneWidget);
 
     await _scrollToText(tester, 'Wi-Fi standard');
     expect(find.text('Home Wi-Fi'), findsOneWidget);

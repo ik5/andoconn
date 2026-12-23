@@ -85,7 +85,9 @@ Network data (`overview` and interfaces) comes from `ConnectivityManager` and
 `WifiManager.connectionInfo` on older Android or when a VPN hides it.
 `readWirelessChannel`, `readWirelessBand`, `readWirelessStandard`, and
 `readWirelessSecurityType` convert numeric Android constants into stable string
-tokens such as `BAND_6_GHZ`, `11AX`, or `SAE`.
+tokens such as `BAND_6_GHZ`, `11AX`, or `SAE`. Each network also reports
+Android's estimated downstream/upstream bandwidth (`NetworkCapabilities`), which
+is an estimate rather than a speed measurement.
 
 ### `CellularSnapshotReader.kt`
 

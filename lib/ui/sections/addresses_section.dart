@@ -152,6 +152,14 @@ class NetworkDetails extends StatelessWidget {
           label: localizations.httpProxyLabel,
           value: network.httpProxy,
         ),
+        DetailRow(
+          label: localizations.downstreamBandwidthLabel,
+          value: network.downstreamBandwidthKbps?.toString(),
+        ),
+        DetailRow(
+          label: localizations.upstreamBandwidthLabel,
+          value: network.upstreamBandwidthKbps?.toString(),
+        ),
       ],
     );
   }

@@ -463,6 +463,18 @@ abstract class AppLocalizations {
   /// **'HTTP proxy'**
   String get httpProxyLabel;
 
+  /// No description provided for @downstreamBandwidthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Downstream bandwidth (kbps)'**
+  String get downstreamBandwidthLabel;
+
+  /// No description provided for @upstreamBandwidthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upstream bandwidth (kbps)'**
+  String get upstreamBandwidthLabel;
+
   /// No description provided for @interfaceUpLabel.
   ///
   /// In en, this message translates to:
@@ -2376,6 +2388,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.'**
   String get glossaryEsimCapable;
+
+  /// No description provided for @glossaryDownstreamBandwidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s estimated downstream (download) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.'**
+  String get glossaryDownstreamBandwidth;
+
+  /// No description provided for @glossaryUpstreamBandwidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.'**
+  String get glossaryUpstreamBandwidth;
 }
 
 class _AppLocalizationsDelegate

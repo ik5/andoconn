@@ -42,6 +42,8 @@ void main() {
       expect(network.dnsServers, <String>['192.168.1.1']);
       expect(network.searchDomains, <String>['lan']);
       expect(network.privateDnsActive, isFalse);
+      expect(network.downstreamBandwidthKbps, 866000);
+      expect(network.upstreamBandwidthKbps, 433000);
       expect(network.privateDnsHostname, isNull);
       expect(network.httpProxy, isNull);
 

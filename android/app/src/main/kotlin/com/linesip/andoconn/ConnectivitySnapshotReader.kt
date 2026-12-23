@@ -245,6 +245,8 @@ class ConnectivitySnapshotReader(private val context: Context) {
             "privateDnsActive" to privateDnsActive,
             "privateDnsHostname" to privateDnsHostname,
             "httpProxy" to httpProxy,
+            "downstreamBandwidthKbps" to capabilities?.linkDownstreamBandwidthKbps,
+            "upstreamBandwidthKbps" to capabilities?.linkUpstreamBandwidthKbps,
         )
     }
 
