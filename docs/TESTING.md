@@ -44,7 +44,7 @@ flutter test test/widget_test.dart -r expanded
 | `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM type/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
 | `test/value_formatting_test.dart` | Decimal formatting, joining non-empty lines, timestamp and refresh-time formatting with the active localization. |
 | `test/external_ip_service_test.dart` | The fixed IPv4/IPv6 endpoints and headers, separate family failures, wrong-family addresses, bad JSON shapes, thrown network errors. Uses `HttpOverrides` with a fake HTTP client, so the real service runs unchanged. |
-| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer refresh action, drawer theme selection/saved mode/version, language list limited to translated languages plus RTL/LTR switching and saved-language fallback with injected locales, tap-to-explain labels and values, up/down interface subgroups collapsed/expanded, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
+| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer refresh action, drawer theme selection/saved mode/version, language list limited to translated languages plus RTL/LTR switching and saved-language fallback with injected locales, tap-to-explain labels and values, up/down interface subgroups collapsed/expanded, multi-entry group counting and collapsing, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
 
 Shared test helpers:
 
@@ -177,6 +177,9 @@ and Bluetooth available. Some rows need other conditions noted below.
 - [ ] On Android 11 or lower: no permission notice; paired devices appear.
 - [ ] Pair/connect a headset or similar device: it appears under connected
       devices with its profile name. No Bluetooth address is shown anywhere.
+- [ ] With more than one bonded or connected device: the group title shows the
+      count (for example **Bonded devices (2)**) and starts collapsed; tapping
+      it reveals the entries. A single entry stays expanded without a count.
 - [ ] Turn Bluetooth off and refresh: enabled shows No, device lists empty or
       unavailable as appropriate.
 

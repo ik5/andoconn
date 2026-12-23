@@ -47,8 +47,12 @@ class BluetoothSection extends StatelessWidget {
           value: localizeBoolean(localizations, bluetooth.enabled),
         ),
         if (displayDeviceLists) ...<Widget>[
-          DetailGroup(
+          CountedDetailGroup(
             title: localizations.bondedDevicesGroupTitle,
+            countedTitle: localizations.bondedDevicesGroupTitleCount(
+              bluetooth.bondedDevices.length,
+            ),
+            elementCount: bluetooth.bondedDevices.length,
             children: <Widget>[
               if (bluetooth.bondedDevices.isEmpty)
                 MutedText(localizations.noBondedDevices)
@@ -64,8 +68,12 @@ class BluetoothSection extends StatelessWidget {
                   ),
             ],
           ),
-          DetailGroup(
+          CountedDetailGroup(
             title: localizations.connectedDevicesGroupTitle,
+            countedTitle: localizations.connectedDevicesGroupTitleCount(
+              bluetooth.connectedDevices.length,
+            ),
+            elementCount: bluetooth.connectedDevices.length,
             children: <Widget>[
               if (bluetooth.connectedDevices.isEmpty)
                 MutedText(localizations.noConnectedDevices)

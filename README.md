@@ -34,9 +34,11 @@ cover building, installing, debugging, testing, and how the pieces fit together.
   including carrier, SIM type (eSIM or physical SIM on Android 9+), MCC/MNC,
   country, roaming, network types, data state, and signal strength.
 - **Bluetooth**: adapter support and state, bonded devices, and connected-profile
-  devices.
+  devices (device lists are counted and collapsed when they hold more than one
+  entry).
 - **Location & GPS**: location service and provider state, last known location
-  fixes, and GNSS satellite counts.
+  fixes (counted and collapsed when there is more than one), and GNSS satellite
+  counts.
 - **External IP**: opt-in lookup of the public IPv4 and IPv6 addresses through
   `ipify.org`.
 

@@ -72,8 +72,12 @@ class LocationSection extends StatelessWidget {
         ),
         DetailRow(label: localizations.providersLabel, value: enabledProviders),
         if (permissions.hasAnyLocationPermission)
-          DetailGroup(
+          CountedDetailGroup(
             title: localizations.locationFixGroupTitle,
+            countedTitle: localizations.locationFixGroupTitleCount(
+              location.locations.length,
+            ),
+            elementCount: location.locations.length,
             children: <Widget>[
               if (location.locations.isEmpty)
                 MutedText(localizations.noLocationFixes)

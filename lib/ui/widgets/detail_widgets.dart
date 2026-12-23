@@ -181,6 +181,34 @@ class CollapsibleDetailGroup extends StatelessWidget {
   }
 }
 
+/// A detail group for a list of elements.
+///
+/// With zero or one element the group stays expanded and keeps [title]. With
+/// more than one element it shows [countedTitle] and starts collapsed, so long
+/// lists do not push other rows off screen.
+class CountedDetailGroup extends StatelessWidget {
+  const CountedDetailGroup({
+    super.key,
+    required this.title,
+    required this.countedTitle,
+    required this.elementCount,
+    required this.children,
+  });
+
+  final String title;
+  final String countedTitle;
+  final int elementCount;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    if (elementCount <= 1) {
+      return DetailGroup(title: title, children: children);
+    }
+    return CollapsibleDetailGroup(title: countedTitle, children: children);
+  }
+}
+
 /// One label/value pair. A `null` value shows the localized "Not available".
 class DetailRow extends StatelessWidget {
   const DetailRow({super.key, required this.label, required this.value});

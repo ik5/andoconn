@@ -184,7 +184,23 @@
   "bluetoothSupportedLabel": "Bluetooth supported",
   "bluetoothEnabledLabel": "Bluetooth enabled",
   "bondedDevicesGroupTitle": "Bonded devices",
+  "bondedDevicesGroupTitleCount": "Bonded devices ({count})",
+  "@bondedDevicesGroupTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "connectedDevicesGroupTitle": "Connected devices",
+  "connectedDevicesGroupTitleCount": "Connected devices ({count})",
+  "@connectedDevicesGroupTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deviceNameLabel": "Name",
   "deviceTypeLabel": "Type",
   "profileLabel": "Profile",
@@ -209,6 +225,14 @@
   "fusedProviderLabel": "Fused provider",
   "providersLabel": "Enabled providers",
   "locationFixGroupTitle": "Last known locations",
+  "locationFixGroupTitleCount": "Last known locations ({count})",
+  "@locationFixGroupTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "providerLabel": "Provider",
   "latitudeLabel": "Latitude",
   "longitudeLabel": "Longitude",

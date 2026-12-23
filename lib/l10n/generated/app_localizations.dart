@@ -901,11 +901,23 @@ abstract class AppLocalizations {
   /// **'Bonded devices'**
   String get bondedDevicesGroupTitle;
 
+  /// No description provided for @bondedDevicesGroupTitleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonded devices ({count})'**
+  String bondedDevicesGroupTitleCount(int count);
+
   /// No description provided for @connectedDevicesGroupTitle.
   ///
   /// In en, this message translates to:
   /// **'Connected devices'**
   String get connectedDevicesGroupTitle;
+
+  /// No description provided for @connectedDevicesGroupTitleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected devices ({count})'**
+  String connectedDevicesGroupTitleCount(int count);
 
   /// No description provided for @deviceNameLabel.
   ///
@@ -1050,6 +1062,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last known locations'**
   String get locationFixGroupTitle;
+
+  /// No description provided for @locationFixGroupTitleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Last known locations ({count})'**
+  String locationFixGroupTitleCount(int count);
 
   /// No description provided for @providerLabel.
   ///

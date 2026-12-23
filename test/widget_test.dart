@@ -849,6 +849,59 @@ void main() {
     expect(find.text('192.168.1.23'), findsOneWidget);
   });
 
+  testWidgets('multi-entry nested groups are counted and collapsed', (
+    WidgetTester tester,
+  ) async {
+    final Map<String, Object?> map = sampleSnapshotMap();
+    final Map<String, Object?> bluetooth =
+        map['bluetooth']! as Map<String, Object?>;
+    (bluetooth['bondedDevices']! as List<Map<String, Object?>>).add(
+      <String, Object?>{'name': 'Example Watch', 'type': 'LOW_ENERGY'},
+    );
+    (bluetooth['connectedDevices']! as List<Map<String, Object?>>).add(
+      <String, Object?>{'profile': 'GATT', 'name': 'Example Watch'},
+    );
+    final Map<String, Object?> location =
+        map['location']! as Map<String, Object?>;
+    (location['locations']! as List<Map<String, Object?>>).add(
+      <String, Object?>{
+        'provider': 'network',
+        'latitude': 40.0,
+        'longitude': 20.0,
+        'accuracyMeters': 30.0,
+        'altitudeMeters': 5.0,
+        'speedMetersPerSecond': 0.0,
+        'bearingDegrees': 0.0,
+        'timestampMillis': 1700000000001,
+      },
+    );
+
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(
+        snapshot: ConnectivitySnapshot.fromMap(map),
+      ),
+    );
+
+    await _scrollToText(tester, 'Bonded devices (2)');
+    expect(find.text('Example Watch'), findsNothing);
+    await tester.tap(find.text('Bonded devices (2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Example Watch'), findsOneWidget);
+
+    await _scrollToText(tester, 'Connected devices (2)');
+    expect(find.text('GATT'), findsNothing);
+    await tester.tap(find.text('Connected devices (2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('GATT'), findsOneWidget);
+
+    await _scrollToText(tester, 'Last known locations (2)');
+    expect(find.text('40.000000'), findsNothing);
+    await tester.tap(find.text('Last known locations (2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('40.000000'), findsOneWidget);
+  });
+
   testWidgets('drawer refresh reloads connectivity data and closes', (
     WidgetTester tester,
   ) async {

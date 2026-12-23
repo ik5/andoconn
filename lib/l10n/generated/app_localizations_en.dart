@@ -433,7 +433,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bondedDevicesGroupTitle => 'Bonded devices';
 
   @override
+  String bondedDevicesGroupTitleCount(int count) {
+    return 'Bonded devices ($count)';
+  }
+
+  @override
   String get connectedDevicesGroupTitle => 'Connected devices';
+
+  @override
+  String connectedDevicesGroupTitleCount(int count) {
+    return 'Connected devices ($count)';
+  }
 
   @override
   String get deviceNameLabel => 'Name';
@@ -507,6 +517,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationFixGroupTitle => 'Last known locations';
+
+  @override
+  String locationFixGroupTitleCount(int count) {
+    return 'Last known locations ($count)';
+  }
 
   @override
   String get providerLabel => 'Provider';

@@ -205,6 +205,9 @@ Shared visual pieces: `SectionCard` (collapsible `ExpansionTile` card),
 "Not available" for `null`), `MutedText`, and `PermissionNotice`.
 `CollapsibleDetailGroup` is a group that starts collapsed, used for up and down
 network interfaces so their lists are counted but hidden until opened.
+`CountedDetailGroup` wraps a list: zero or one element keeps the plain title and
+stays expanded, while more than one element shows the count and starts
+collapsed (Bluetooth device lists and last known locations use it).
 `ZebraScope` and `applyZebraStriping` pass even/odd parity so
 `DetailGroup` and `DetailRow` can apply alternating background shades at every
 nesting level. Rows also make recognised labels and technical values tappable,
