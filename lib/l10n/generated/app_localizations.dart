@@ -217,6 +217,60 @@ abstract class AppLocalizations {
   /// **'Default data SIM'**
   String get defaultDataSimLabel;
 
+  /// No description provided for @androidVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Android version'**
+  String get androidVersionLabel;
+
+  /// No description provided for @apiLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'API level'**
+  String get apiLevelLabel;
+
+  /// No description provided for @securityPatchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Security patch'**
+  String get securityPatchLabel;
+
+  /// No description provided for @deviceFeaturesGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device features'**
+  String get deviceFeaturesGroupTitle;
+
+  /// No description provided for @wifiHardwareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi hardware'**
+  String get wifiHardwareLabel;
+
+  /// No description provided for @telephonyHardwareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cellular hardware'**
+  String get telephonyHardwareLabel;
+
+  /// No description provided for @bluetoothHardwareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth hardware'**
+  String get bluetoothHardwareLabel;
+
+  /// No description provided for @gpsHardwareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS hardware'**
+  String get gpsHardwareLabel;
+
+  /// No description provided for @esimCapableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'eSIM capable'**
+  String get esimCapableLabel;
+
   /// No description provided for @noActiveNetwork.
   ///
   /// In en, this message translates to:
@@ -2274,6 +2328,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The fused location provider combines GPS, Wi-Fi, cellular, and sensor signals to estimate position efficiently.'**
   String get glossaryFusedProvider;
+
+  /// No description provided for @glossaryAndroidVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The Android release reported by this device. Newer releases expose more data, but permission and vendor rules still vary.'**
+  String get glossaryAndroidVersion;
+
+  /// No description provided for @glossaryApiLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The numeric Android API level, for example 24 means Android 7.0 and 35 means Android 15.'**
+  String get glossaryApiLevel;
+
+  /// No description provided for @glossarySecurityPatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The Android security patch date. An old patch level can explain restricted or changed behavior.'**
+  String get glossarySecurityPatch;
+
+  /// No description provided for @glossaryWifiHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this device has Wi-Fi hardware. When No, Wi-Fi rows stay Not available.'**
+  String get glossaryWifiHardware;
+
+  /// No description provided for @glossaryTelephonyHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this device has cellular telephony hardware. When No, SIM and mobile-data rows stay Not available.'**
+  String get glossaryTelephonyHardware;
+
+  /// No description provided for @glossaryBluetoothHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this device has Bluetooth hardware.'**
+  String get glossaryBluetoothHardware;
+
+  /// No description provided for @glossaryGpsHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this device has GPS (satellite positioning) hardware.'**
+  String get glossaryGpsHardware;
+
+  /// No description provided for @glossaryEsimCapable.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.'**
+  String get glossaryEsimCapable;
 }
 
 class _AppLocalizationsDelegate

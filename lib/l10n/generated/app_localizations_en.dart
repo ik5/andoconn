@@ -75,6 +75,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultDataSimLabel => 'Default data SIM';
 
   @override
+  String get androidVersionLabel => 'Android version';
+
+  @override
+  String get apiLevelLabel => 'API level';
+
+  @override
+  String get securityPatchLabel => 'Security patch';
+
+  @override
+  String get deviceFeaturesGroupTitle => 'Device features';
+
+  @override
+  String get wifiHardwareLabel => 'Wi-Fi hardware';
+
+  @override
+  String get telephonyHardwareLabel => 'Cellular hardware';
+
+  @override
+  String get bluetoothHardwareLabel => 'Bluetooth hardware';
+
+  @override
+  String get gpsHardwareLabel => 'GPS hardware';
+
+  @override
+  String get esimCapableLabel => 'eSIM capable';
+
+  @override
   String get noActiveNetwork => 'No active network';
 
   @override
@@ -1287,4 +1314,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get glossaryFusedProvider =>
       'The fused location provider combines GPS, Wi-Fi, cellular, and sensor signals to estimate position efficiently.';
+
+  @override
+  String get glossaryAndroidVersion =>
+      'The Android release reported by this device. Newer releases expose more data, but permission and vendor rules still vary.';
+
+  @override
+  String get glossaryApiLevel =>
+      'The numeric Android API level, for example 24 means Android 7.0 and 35 means Android 15.';
+
+  @override
+  String get glossarySecurityPatch =>
+      'The Android security patch date. An old patch level can explain restricted or changed behavior.';
+
+  @override
+  String get glossaryWifiHardware =>
+      'Whether this device has Wi-Fi hardware. When No, Wi-Fi rows stay Not available.';
+
+  @override
+  String get glossaryTelephonyHardware =>
+      'Whether this device has cellular telephony hardware. When No, SIM and mobile-data rows stay Not available.';
+
+  @override
+  String get glossaryBluetoothHardware =>
+      'Whether this device has Bluetooth hardware.';
+
+  @override
+  String get glossaryGpsHardware =>
+      'Whether this device has GPS (satellite positioning) hardware.';
+
+  @override
+  String get glossaryEsimCapable =>
+      'Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.';
 }

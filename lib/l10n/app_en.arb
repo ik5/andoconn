@@ -28,6 +28,15 @@
   "defaultNetworkLabel": "Default network",
   "defaultDataSubscriptionLabel": "Default data subscription",
   "defaultDataSimLabel": "Default data SIM",
+  "androidVersionLabel": "Android version",
+  "apiLevelLabel": "API level",
+  "securityPatchLabel": "Security patch",
+  "deviceFeaturesGroupTitle": "Device features",
+  "wifiHardwareLabel": "Wi-Fi hardware",
+  "telephonyHardwareLabel": "Cellular hardware",
+  "bluetoothHardwareLabel": "Bluetooth hardware",
+  "gpsHardwareLabel": "GPS hardware",
+  "esimCapableLabel": "eSIM capable",
   "noActiveNetwork": "No active network",
   "subscriptionIdValue": "Subscription {id}",
   "@subscriptionIdValue": {
@@ -440,5 +449,13 @@
   "glossaryConstellationNavic": "NavIC is India's regional satellite navigation system (Navigation with Indian Constellation).",
   "glossaryConstellationOther": "Another satellite navigation constellation that is not listed separately.",
   "glossaryUnknown": "Android could not determine this value or does not recognize the reported value.",
-  "glossaryFusedProvider": "The fused location provider combines GPS, Wi-Fi, cellular, and sensor signals to estimate position efficiently."
+  "glossaryFusedProvider": "The fused location provider combines GPS, Wi-Fi, cellular, and sensor signals to estimate position efficiently.",
+  "glossaryAndroidVersion": "The Android release reported by this device. Newer releases expose more data, but permission and vendor rules still vary.",
+  "glossaryApiLevel": "The numeric Android API level, for example 24 means Android 7.0 and 35 means Android 15.",
+  "glossarySecurityPatch": "The Android security patch date. An old patch level can explain restricted or changed behavior.",
+  "glossaryWifiHardware": "Whether this device has Wi-Fi hardware. When No, Wi-Fi rows stay Not available.",
+  "glossaryTelephonyHardware": "Whether this device has cellular telephony hardware. When No, SIM and mobile-data rows stay Not available.",
+  "glossaryBluetoothHardware": "Whether this device has Bluetooth hardware.",
+  "glossaryGpsHardware": "Whether this device has GPS (satellite positioning) hardware.",
+  "glossaryEsimCapable": "Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier."
 }

@@ -70,6 +70,58 @@ class OverviewSection extends StatelessWidget {
           label: localizations.defaultDataSimLabel,
           value: defaultSimName,
         ),
+        DetailRow(
+          label: localizations.androidVersionLabel,
+          value: overview.androidVersion,
+        ),
+        DetailRow(
+          label: localizations.apiLevelLabel,
+          value: overview.apiLevel?.toString(),
+        ),
+        DetailRow(
+          label: localizations.securityPatchLabel,
+          value: overview.securityPatchLevel,
+        ),
+        DetailGroup(
+          title: localizations.deviceFeaturesGroupTitle,
+          children: <Widget>[
+            DetailRow(
+              label: localizations.wifiHardwareLabel,
+              value: localizeBoolean(
+                localizations,
+                overview.deviceFeatures.wifi,
+              ),
+            ),
+            DetailRow(
+              label: localizations.telephonyHardwareLabel,
+              value: localizeBoolean(
+                localizations,
+                overview.deviceFeatures.telephony,
+              ),
+            ),
+            DetailRow(
+              label: localizations.bluetoothHardwareLabel,
+              value: localizeBoolean(
+                localizations,
+                overview.deviceFeatures.bluetooth,
+              ),
+            ),
+            DetailRow(
+              label: localizations.gpsHardwareLabel,
+              value: localizeBoolean(
+                localizations,
+                overview.deviceFeatures.gps,
+              ),
+            ),
+            DetailRow(
+              label: localizations.esimCapableLabel,
+              value: localizeBoolean(
+                localizations,
+                overview.deviceFeatures.esim,
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

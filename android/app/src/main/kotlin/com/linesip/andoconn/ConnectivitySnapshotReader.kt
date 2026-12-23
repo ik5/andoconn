@@ -12,6 +12,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.provider.Settings
 import android.telephony.SubscriptionManager
+import android.telephony.euicc.EuiccManager
 import java.net.NetworkInterface
 import java.util.Collections
 
@@ -137,6 +138,42 @@ class ConnectivitySnapshotReader(private val context: Context) {
             "defaultNetwork" to networkSnapshots.firstOrNull { it["isDefault"] == true },
             "networks" to networkSnapshots,
             "defaultDataSubscriptionId" to defaultDataSubscriptionId,
+            "androidVersion" to Build.VERSION.RELEASE,
+            "apiLevel" to Build.VERSION.SDK_INT,
+            "securityPatchLevel" to if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                Build.VERSION.SECURITY_PATCH
+            } else {
+                null
+            },
+            "deviceFeatures" to readDeviceFeatures(),
+        )
+    }
+
+    /**
+     * Reports which major Android features exist on this device.
+     *
+     * The dashboard uses this to explain missing sections: a device without
+     * telephony hardware can never show SIM rows, so "Not available" there is
+     * expected rather than a bug. eSIM capability uses [EuiccManager.isEnabled]
+     * (Android 9 / API 28+) and never reads the EID or any profile identifier.
+     */
+    private fun readDeviceFeatures(): Map<String, Any?> {
+        val packageManager = context.packageManager
+        val esimCapable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                (context.getSystemService(Context.EUICC_SERVICE) as? EuiccManager)?.isEnabled
+            } catch (exception: Exception) {
+                null
+            }
+        } else {
+            null
+        }
+        return mapOf(
+            "wifi" to packageManager.hasSystemFeature(PackageManager.FEATURE_WIFI),
+            "telephony" to packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY),
+            "bluetooth" to packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH),
+            "gps" to packageManager.hasSystemFeature(PackageManager.FEATURE_LOCATION_GPS),
+            "esim" to esimCapable,
         )
     }
 

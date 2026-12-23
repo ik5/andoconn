@@ -64,6 +64,10 @@ void main() {
     expect(find.text('AndoConn'), findsOneWidget);
     expect(find.text('Overview'), findsOneWidget);
     expect(find.text('Airplane mode'), findsOneWidget);
+    expect(find.text('Android version'), findsOneWidget);
+    expect(find.text('15'), findsOneWidget);
+    await _scrollToText(tester, 'eSIM capable');
+    expect(find.text('eSIM capable'), findsOneWidget);
     expect(connectivityService.loadCount, 1);
     expect(externalIpService.lookupCount, 0);
 

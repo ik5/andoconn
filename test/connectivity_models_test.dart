@@ -18,6 +18,14 @@ void main() {
       expect(snapshot.overview.dataSaverEnabled, isFalse);
       expect(snapshot.overview.defaultDataSubscriptionId, 1);
       expect(snapshot.overview.networks, hasLength(1));
+      expect(snapshot.overview.androidVersion, '15');
+      expect(snapshot.overview.apiLevel, 35);
+      expect(snapshot.overview.securityPatchLevel, '2025-01-05');
+      expect(snapshot.overview.deviceFeatures.wifi, isTrue);
+      expect(snapshot.overview.deviceFeatures.telephony, isTrue);
+      expect(snapshot.overview.deviceFeatures.bluetooth, isTrue);
+      expect(snapshot.overview.deviceFeatures.gps, isTrue);
+      expect(snapshot.overview.deviceFeatures.esim, isTrue);
 
       final NetworkSnapshot network = snapshot.overview.defaultNetwork!;
       expect(network.isDefault, isTrue);
@@ -146,6 +154,11 @@ void main() {
       expect(snapshot.overview.airplaneMode, isNull);
       expect(snapshot.overview.defaultNetwork, isNull);
       expect(snapshot.overview.networks, isEmpty);
+      expect(snapshot.overview.androidVersion, isNull);
+      expect(snapshot.overview.apiLevel, isNull);
+      expect(snapshot.overview.securityPatchLevel, isNull);
+      expect(snapshot.overview.deviceFeatures.wifi, isNull);
+      expect(snapshot.overview.deviceFeatures.esim, isNull);
       expect(snapshot.networkInterfaces, isEmpty);
       expect(snapshot.wifi.enabled, isNull);
       expect(snapshot.wifi.networkName, isNull);

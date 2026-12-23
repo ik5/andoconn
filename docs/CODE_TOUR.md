@@ -66,7 +66,10 @@ The coordinator. `readSnapshot()` returns the top-level map with these keys,
 which match the Dart models:
 
 - `permissions` — which runtime permissions are currently granted
-- `overview` — airplane mode, data saver, active networks, default data subscription
+- `overview` — airplane mode, data saver, active networks, default data
+  subscription, Android version/API level, security patch, and device feature
+  support (Wi-Fi, telephony, Bluetooth, GPS, eSIM capability without reading the
+  EID)
 - `networkInterfaces` — OS interfaces (`wlan0`, `tun0`, `rmnet_data0`, ...)
 - `wifi` — current Wi-Fi connection
 - `cellular` — delegated to `CellularSnapshotReader`

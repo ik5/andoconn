@@ -112,6 +112,10 @@ and Bluetooth available. Some rows need other conditions noted below.
 
 - [ ] Default network shows the active transport(s) (Wi-Fi or Cellular, etc.),
       interface name, local addresses, routes, DNS servers, search domains.
+- [ ] Overview shows the Android version, API level, and security patch of the
+      device. **Device features** lists Wi-Fi/cellular/Bluetooth/GPS hardware and
+      eSIM capability (eSIM shows **Not available** below Android 9). On a
+      device without a feature, its rows elsewhere stay unavailable.
 - [ ] Toggle Data Saver (if available on the device) and refresh: row updates.
 - [ ] With Wi-Fi off and mobile data on, show a cellular network; with both on,
       both networks appear (default marked first) and default data SIM matches

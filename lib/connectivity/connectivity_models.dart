@@ -138,6 +138,36 @@ class PermissionSnapshot {
   }
 }
 
+/// Which major Android features this device reports.
+///
+/// A missing feature explains why a section stays unavailable (for example no
+/// telephony hardware means no SIM rows). `esim` is `null` below Android 9.
+class DeviceFeatureSnapshot {
+  const DeviceFeatureSnapshot({
+    required this.wifi,
+    required this.telephony,
+    required this.bluetooth,
+    required this.gps,
+    required this.esim,
+  });
+
+  final bool? wifi;
+  final bool? telephony;
+  final bool? bluetooth;
+  final bool? gps;
+  final bool? esim;
+
+  factory DeviceFeatureSnapshot.fromMap(Map<String, dynamic> map) {
+    return DeviceFeatureSnapshot(
+      wifi: _boolOrNull(map['wifi']),
+      telephony: _boolOrNull(map['telephony']),
+      bluetooth: _boolOrNull(map['bluetooth']),
+      gps: _boolOrNull(map['gps']),
+      esim: _boolOrNull(map['esim']),
+    );
+  }
+}
+
 /// Device-wide overview flags and the active network list.
 class OverviewSnapshot {
   const OverviewSnapshot({
@@ -146,6 +176,10 @@ class OverviewSnapshot {
     required this.defaultNetwork,
     required this.networks,
     required this.defaultDataSubscriptionId,
+    required this.androidVersion,
+    required this.apiLevel,
+    required this.securityPatchLevel,
+    required this.deviceFeatures,
   });
 
   final bool? airplaneMode;
@@ -153,6 +187,10 @@ class OverviewSnapshot {
   final NetworkSnapshot? defaultNetwork;
   final List<NetworkSnapshot> networks;
   final int? defaultDataSubscriptionId;
+  final String? androidVersion;
+  final int? apiLevel;
+  final String? securityPatchLevel;
+  final DeviceFeatureSnapshot deviceFeatures;
 
   factory OverviewSnapshot.fromMap(Map<String, dynamic> map) {
     final Object? defaultNetworkValue = map['defaultNetwork'];
@@ -166,6 +204,12 @@ class OverviewSnapshot {
           .map((item) => NetworkSnapshot.fromMap(_stringKeyedMap(item)))
           .toList(growable: false),
       defaultDataSubscriptionId: _intOrNull(map['defaultDataSubscriptionId']),
+      androidVersion: _stringOrNull(map['androidVersion']),
+      apiLevel: _intOrNull(map['apiLevel']),
+      securityPatchLevel: _stringOrNull(map['securityPatchLevel']),
+      deviceFeatures: DeviceFeatureSnapshot.fromMap(
+        _stringKeyedMap(map['deviceFeatures']),
+      ),
     );
   }
 }

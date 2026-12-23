@@ -49,6 +49,16 @@ Map<String, Object?> sampleSnapshotMap({
       'defaultNetwork': defaultNetworkMap,
       'networks': <Map<String, Object?>>[defaultNetworkMap],
       'defaultDataSubscriptionId': 1,
+      'androidVersion': '15',
+      'apiLevel': 35,
+      'securityPatchLevel': '2025-01-05',
+      'deviceFeatures': <String, Object?>{
+        'wifi': true,
+        'telephony': true,
+        'bluetooth': true,
+        'gps': true,
+        'esim': true,
+      },
     },
     'networkInterfaces': <Map<String, Object?>>[
       <String, Object?>{

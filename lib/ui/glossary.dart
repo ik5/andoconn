@@ -15,6 +15,16 @@ String? glossaryDescriptionForLabel(
     localizations.defaultDataSubscriptionLabel:
         localizations.glossaryDefaultDataSubscription,
     localizations.defaultDataSimLabel: localizations.glossaryDefaultDataSim,
+    localizations.androidVersionLabel: localizations.glossaryAndroidVersion,
+    localizations.apiLevelLabel: localizations.glossaryApiLevel,
+    localizations.securityPatchLabel: localizations.glossarySecurityPatch,
+    localizations.wifiHardwareLabel: localizations.glossaryWifiHardware,
+    localizations.telephonyHardwareLabel:
+        localizations.glossaryTelephonyHardware,
+    localizations.bluetoothHardwareLabel:
+        localizations.glossaryBluetoothHardware,
+    localizations.gpsHardwareLabel: localizations.glossaryGpsHardware,
+    localizations.esimCapableLabel: localizations.glossaryEsimCapable,
     localizations.transportsLabel: localizations.glossaryTransports,
     localizations.internetCapabilityLabel:
         localizations.glossaryInternetCapability,

@@ -23,7 +23,8 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 ## Features
 
 - **Overview**: airplane mode, data saver, default network transports, default
-  data subscription and SIM.
+  data subscription and SIM, Android version/API level, security patch, and
+  device feature support (Wi-Fi, cellular, Bluetooth, GPS, eSIM).
 - **Interfaces, IP & DNS**: active network capabilities, link addresses, routes,
   DNS servers, search domains, private DNS, HTTP proxy, and network interfaces
   (interface groups are counted and collapsed by default; down interfaces have
