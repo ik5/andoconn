@@ -1,0 +1,15 @@
+AndoConn is a read-only connectivity and network information dashboard for Android.
+
+It displays information exposed by public Android APIs without changing device settings or running active scans:
+
+- Overview: airplane mode, data saver, active network transports, default data subscription and SIM.
+- Interfaces, IP and DNS: active network capabilities, link addresses, routes, DNS servers, search domains, private DNS, HTTP proxy, and network interfaces.
+- Wi-Fi: connection state, SSID, signal strength, link speeds, frequency, channel, band, standard, and security type when exposed by Android.
+- Cellular and SIM: mobile data state and per-SIM details exposed by Android, including carrier, MCC/MNC, country, roaming, network types, data state, and signal strength.
+- Bluetooth: adapter state, bonded devices, and connected-profile devices.
+- Location and GPS: location service and provider state, last known fixes, and GNSS satellite counts.
+- External IP: opt-in lookup of public IPv4 and IPv6 addresses through ipify.org.
+
+AndoConn does not change settings, run active Wi-Fi or Bluetooth scans, read saved Wi-Fi networks, collect hardware identifiers or telemetry, or inspect ports and traffic. The external IP lookup runs only when you press its button.
+
+Android 7.0 and newer is supported. Data availability depends on Android version, device vendor, permissions, and system restrictions.

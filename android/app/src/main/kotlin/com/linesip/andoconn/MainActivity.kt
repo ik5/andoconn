@@ -1,0 +1,175 @@
+package com.linesip.andoconn
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+/**
+ * The single Flutter activity for AndoConn.
+ *
+ * Flutter's Dart UI cannot call Android framework APIs directly. This activity
+ * bridges the two sides with a [MethodChannel] named `com.linesip.andoconn/connectivity`:
+ *
+ * - `getSnapshot` returns the latest [ConnectivitySnapshotReader.readSnapshot] map.
+ * - `requestPermission` shows Android's runtime permission dialog for a named group.
+ * - `openAppSettings` opens this app's system settings page.
+ *
+ * It also forwards resume/pause and permission-result events to
+ * [ConnectivitySnapshotReader] so GNSS callbacks follow the activity lifecycle.
+ */
+class MainActivity : FlutterActivity() {
+    private var connectivitySnapshotReader: ConnectivitySnapshotReader? = null
+    private var pendingPermissionResult: MethodChannel.Result? = null
+
+    /**
+     * Registers the method-call handler once Flutter's engine is ready.
+     * The returned maps/lists contain only types supported by the standard
+     * method channel codec (null, bool, int, double, String, List, Map).
+     */
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        val reader = ConnectivitySnapshotReader(applicationContext)
+        connectivitySnapshotReader = reader
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            CONNECTIVITY_CHANNEL,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getSnapshot" -> result.success(reader.readSnapshot())
+                "requestPermission" -> {
+                    val permissionGroup = call.argument<String>("group")
+                    if (permissionGroup == null) {
+                        result.error(
+                            "INVALID_ARGUMENT",
+                            "Permission group is required.",
+                            null,
+                        )
+                        return@setMethodCallHandler
+                    }
+                    requestPermissionGroup(permissionGroup, result)
+                }
+                "openAppSettings" -> {
+                    openAppSettings()
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        connectivitySnapshotReader?.onResume()
+    }
+
+    override fun onPause() {
+        connectivitySnapshotReader?.onPause()
+        super.onPause()
+    }
+
+    /**
+     * Requests every missing runtime permission for [permissionGroup] and
+     * completes [result] with whether all requested permissions were granted.
+     *
+     * Only one Android permission dialog can be pending at a time, so a second
+     * call while one is open returns a channel error instead of dropping the
+     * first caller's result.
+     */
+    private fun requestPermissionGroup(
+        permissionGroup: String,
+        result: MethodChannel.Result,
+    ) {
+        val permissions = permissionsForGroup(permissionGroup)
+        if (permissions == null) {
+            result.error(
+                "INVALID_ARGUMENT",
+                "Unknown permission group: $permissionGroup",
+                null,
+            )
+            return
+        }
+
+        if (permissions.isEmpty() ||
+            permissions.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+        ) {
+            result.success(true)
+            return
+        }
+
+        if (pendingPermissionResult != null) {
+            result.error(
+                "REQUEST_IN_PROGRESS",
+                "Another permission request is already in progress.",
+                null,
+            )
+            return
+        }
+
+        pendingPermissionResult = result
+        requestPermissions(permissions, PERMISSION_REQUEST_CODE)
+    }
+
+    /**
+     * Maps Dart's permission-group names to Android manifest permissions.
+     * Returns `null` for an unknown group so the caller can report an error.
+     */
+    private fun permissionsForGroup(permissionGroup: String): Array<String>? {
+        return when (permissionGroup) {
+            "location" -> arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+            )
+            "phoneState" -> arrayOf(Manifest.permission.READ_PHONE_STATE)
+            "bluetoothConnect" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+            } else {
+                emptyArray()
+            }
+            else -> null
+        }
+    }
+
+    /**
+     * Completes the pending permission request and lets the reader react to a
+     * possible fine-location grant/revocation.
+     */
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != PERMISSION_REQUEST_CODE) {
+            return
+        }
+
+        val allGranted = grantResults.isNotEmpty() &&
+            grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+        pendingPermissionResult?.success(allGranted)
+        pendingPermissionResult = null
+        connectivitySnapshotReader?.onPermissionStateChanged()
+    }
+
+    private fun openAppSettings() {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:$packageName"),
+        ).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        startActivity(intent)
+    }
+
+    companion object {
+        private const val CONNECTIVITY_CHANNEL = "com.linesip.andoconn/connectivity"
+        private const val PERMISSION_REQUEST_CODE = 4721
+    }
+}
