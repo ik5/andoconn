@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:andoconn/connectivity/connectivity_models.dart';
 import 'package:andoconn/connectivity/external_ip_service.dart';
+import 'package:andoconn/l10n/generated/app_localizations.dart';
 import 'package:andoconn/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,12 +15,14 @@ Future<void> _pumpApp(
   required FakeConnectivityService connectivityService,
   FakeExternalIpService? externalIpService,
   FakeAppSettingsService? appSettingsService,
+  List<Locale> supportedLocales = AppLocalizations.supportedLocales,
 }) async {
   await tester.pumpWidget(
     AndoConnApp(
       connectivityService: connectivityService,
       externalIpService: externalIpService ?? FakeExternalIpService(),
       appSettingsService: appSettingsService ?? FakeAppSettingsService(),
+      supportedLocales: supportedLocales,
     ),
   );
   await tester.pumpAndSettle();
@@ -687,5 +690,118 @@ void main() {
     );
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('drawer shows only languages that have translations', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+    );
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('עברית'), findsNothing);
+    expect(find.text('العربية'), findsNothing);
+    expect(
+      find.textContaining('Hebrew and Arabic switch the layout'),
+      findsNothing,
+    );
+  });
+
+  testWidgets('language selection switches direction and is saved', (
+    WidgetTester tester,
+  ) async {
+    final FakeAppSettingsService settings = FakeAppSettingsService();
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+      appSettingsService: settings,
+      supportedLocales: <Locale>[Locale('en'), Locale('he')],
+    );
+
+    expect(
+      Directionality.of(tester.element(find.text('Overview'))),
+      TextDirection.ltr,
+    );
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('עברית'), findsOneWidget);
+    expect(find.text('العربية'), findsNothing);
+    expect(
+      find.textContaining('Hebrew and Arabic switch the layout'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('עברית'));
+    await tester.pumpAndSettle();
+
+    expect(settings.savedLanguageCodes, <String>['he']);
+    expect(
+      Directionality.of(tester.element(find.text('Overview'))),
+      TextDirection.rtl,
+    );
+    expect(find.text('Language'), findsNothing);
+  });
+
+  testWidgets(
+    'a saved available right-to-left language is applied on startup',
+    (WidgetTester tester) async {
+      final FakeAppSettingsService settings = FakeAppSettingsService(
+        languageCode: 'he',
+      );
+      await _pumpApp(
+        tester,
+        connectivityService: FakeConnectivityService(
+          snapshot: sampleSnapshot(),
+        ),
+        appSettingsService: settings,
+        supportedLocales: <Locale>[Locale('en'), Locale('he')],
+      );
+
+      expect(
+        Directionality.of(tester.element(find.text('Overview'))),
+        TextDirection.rtl,
+      );
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+
+      expect(settings.savedLanguageCodes, <String>['en']);
+      expect(
+        Directionality.of(tester.element(find.text('Overview'))),
+        TextDirection.ltr,
+      );
+    },
+  );
+
+  testWidgets('a saved language without a translation falls back to English', (
+    WidgetTester tester,
+  ) async {
+    final FakeAppSettingsService settings = FakeAppSettingsService(
+      languageCode: 'he',
+    );
+    await _pumpApp(
+      tester,
+      connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+      appSettingsService: settings,
+    );
+
+    expect(
+      Directionality.of(tester.element(find.text('Overview'))),
+      TextDirection.ltr,
+    );
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('עברית'), findsNothing);
   });
 }

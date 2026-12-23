@@ -52,6 +52,8 @@ sets up the method channel `com.linesip.andoconn/connectivity`:
 | `openAppSettings` | none | Opens this app's Android settings screen |
 | `getThemeMode` | none | Saved `"system"`, `"light"`, or `"dark"` choice from `SharedPreferences` |
 | `setThemeMode` | `{"mode": "system" \| "light" \| "dark"}` | Saves the choice in `SharedPreferences` |
+| `getLanguageCode` | none | Saved language code (`"en"`, `"he"`, `"ar"`) from `SharedPreferences` |
+| `setLanguageCode` | `{"code": "en" \| "he" \| "ar"}` | Saves the language choice in `SharedPreferences` |
 | `getAppVersion` | none | Android version name for the drawer footer |
 
 It also forwards `onResume`, `onPause`, and permission results to the reader so
@@ -112,16 +114,28 @@ unregisters and clears cached counts.
 
 ### `lib/main.dart`
 
-`AndoConnApp` is a stateful root that loads the saved theme mode and app version
-through `AppSettingsService`, applies the Material 3 light/dark themes, wires
-localization delegates, and hosts the dashboard page. The connectivity,
-external IP, and settings services are constructor parameters with production
-defaults, so tests can inject fakes.
+`AndoConnApp` is a stateful root that loads the saved theme mode, language code,
+and app version through `AppSettingsService`, applies the Material 3 light/dark
+themes, wires localization delegates, and hosts the dashboard page. Its
+`MaterialApp.builder` wraps every route in a `Directionality` chosen from the
+language code, so Hebrew and Arabic mirror the whole UI even though only English
+text exists. The connectivity, external IP, and settings services are
+constructor parameters with production defaults, so tests can inject fakes.
 
 ### `lib/settings/app_settings_service.dart`
 
-Small method-channel wrapper for `getThemeMode`, `setThemeMode`, and
-`getAppVersion`, using the same native channel as the connectivity service.
+Small method-channel wrapper for `getThemeMode`, `setThemeMode`,
+`getLanguageCode`, `setLanguageCode`, and `getAppVersion`, using the same native
+channel as the connectivity service.
+
+### `lib/settings/language_options.dart`
+
+The selectable languages (`LanguageOption`: stable code, native name, RTL flag),
+the default code, `textDirectionForLanguageCode`, and
+`availableLanguageOptions`, which filters the list against the generated
+supported locales so untranslated languages are never displayed. Adding a
+language later means one entry here, a matching code in `MainActivity`'s
+`LANGUAGE_CODES`, and a translation ARB file.
 
 ### `lib/connectivity/connectivity_models.dart`
 
@@ -162,8 +176,8 @@ The only stateful screen. Responsibilities:
 - requests permissions (one at a time) and refreshes afterward;
 - refreshes after returning from the background;
 - runs the external IP lookup only when the button calls it;
-- hosts the hamburger drawer for theme mode and version, and keeps the app name
-  in the scrolling content instead of a persistent app bar title.
+- hosts the hamburger drawer for theme mode, language, and version, and keeps
+  the app name in the scrolling content instead of a persistent app bar title.
 
 ### `lib/ui/sections/`
 

@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'language_options.dart';
+
 /// Dart wrapper for small app preferences stored by the Android activity.
 class AppSettingsService {
   const AppSettingsService();
@@ -34,5 +36,18 @@ class AppSettingsService {
   /// Reads the Android app version name, for display in the navigation drawer.
   Future<String?> loadAppVersion() async {
     return _channel.invokeMethod<String>('getAppVersion');
+  }
+
+  /// Reads the saved interface language code; defaults to [defaultLanguageCode].
+  Future<String> loadLanguageCode() async {
+    final String? code = await _channel.invokeMethod<String>('getLanguageCode');
+    return languageOptionForCode(code).code;
+  }
+
+  /// Saves the chosen language code so the next launch uses it.
+  Future<void> saveLanguageCode(String code) async {
+    await _channel.invokeMethod<void>('setLanguageCode', <String, String>{
+      'code': code,
+    });
   }
 }

@@ -47,14 +47,17 @@ class FakeConnectivityService extends ConnectivityService {
 class FakeAppSettingsService extends AppSettingsService {
   FakeAppSettingsService({
     this.themeMode = ThemeMode.system,
+    this.languageCode = 'en',
     this.appVersion = '1.0.0',
     this.loadError,
   });
 
   ThemeMode themeMode;
+  String languageCode;
   String? appVersion;
   Object? loadError;
   final List<ThemeMode> savedThemeModes = <ThemeMode>[];
+  final List<String> savedLanguageCodes = <String>[];
 
   @override
   Future<ThemeMode> loadThemeMode() async {
@@ -69,6 +72,21 @@ class FakeAppSettingsService extends AppSettingsService {
   Future<void> saveThemeMode(ThemeMode mode) async {
     savedThemeModes.add(mode);
     themeMode = mode;
+  }
+
+  @override
+  Future<String> loadLanguageCode() async {
+    final Object? error = loadError;
+    if (error != null) {
+      throw error;
+    }
+    return languageCode;
+  }
+
+  @override
+  Future<void> saveLanguageCode(String code) async {
+    savedLanguageCodes.add(code);
+    languageCode = code;
   }
 
   @override

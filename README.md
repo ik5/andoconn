@@ -40,13 +40,16 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 
 The dashboard is one scrollable list of collapsible Material 3 cards with a
 smaller app title that scrolls with the content. A hamburger menu offers
-system/light/dark mode, remembers the choice, and shows the version. Technical
-labels and values such as LTE, 5G NR, Wi-Fi standards, and SIM states can be
-tapped for a plain-language explanation. Groups and the rows inside them use
-alternating background shades to make lines easier to follow. Pull-to-refresh
-reloads connectivity data, and runtime permissions are requested only from the
-permission button in the relevant card. Denied or unavailable values show
-**Not available** instead of failing the screen.
+system/light/dark mode and a language selector that lists only languages with
+actual translations (English today), remembers both choices, and shows the
+version. When a right-to-left translation such as Hebrew or Arabic is added,
+selecting it mirrors the layout; interface text otherwise stays English.
+Technical labels and values such as LTE, 5G NR, Wi-Fi standards, and SIM states
+can be tapped for a plain-language explanation. Groups and the rows inside them
+use alternating background shades to make lines easier to follow.
+Pull-to-refresh reloads connectivity data, and runtime permissions are requested
+only from the permission button in the relevant card. Denied or unavailable
+values show **Not available** instead of failing the screen.
 
 ## Read-only and privacy
 

@@ -612,6 +612,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageDirectionNote =>
+      'Hebrew and Arabic switch the layout to right-to-left. Interface text stays English until translations are added.';
+
+  @override
   String versionValue(String version) {
     return 'Version $version';
   }

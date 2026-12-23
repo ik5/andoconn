@@ -38,12 +38,13 @@ flutter test test/widget_test.dart -r expanded
 | --- | --- |
 | `test/connectivity_models_test.dart` | Parsing a complete native snapshot map, safe defaults for an empty map, ignoring wrong types without throwing, ordering of lists, permission helper getters. |
 | `test/connectivity_service_test.dart` | The Dart method channel wrapper: method names, arguments, non-string map keys, non-map replies, permission result defaults, opening settings. Uses a mock channel handler. |
-| `test/app_settings_service_test.dart` | Theme-mode token mapping, saving each mode, and reading the native app version through a mock channel handler. |
+| `test/app_settings_service_test.dart` | Theme-mode token mapping, saving each mode, language code mapping/saving, and reading the native app version through a mock channel handler. |
+| `test/language_options_test.dart` | Language lookup and default fallback, RTL/LTR direction per code, and availability filtering against supported locales (English-only, Hebrew added, Arabic only, regional locale, unsupported locale). |
 | `test/detail_widgets_test.dart` | Zebra parity gives even and odd detail rows different background colors. |
 | `test/localized_values_test.dart` | Every token mapping (transports, Wi-Fi bands/standards/security, SIM type/data states, Bluetooth profiles/types, GNSS constellations, providers) plus unknown tokens and `null`. |
 | `test/value_formatting_test.dart` | Decimal formatting, joining non-empty lines, timestamp and refresh-time formatting with the active localization. |
 | `test/external_ip_service_test.dart` | The fixed IPv4/IPv6 endpoints and headers, separate family failures, wrong-family addresses, bad JSON shapes, thrown network errors. Uses `HttpOverrides` with a fake HTTP client, so the real service runs unchanged. |
-| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer theme selection/saved mode/version, tap-to-explain labels and values, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
+| `test/widget_test.dart` | Full dashboard rendering, scrolling app title, drawer theme selection/saved mode/version, language list limited to translated languages plus RTL/LTR switching and saved-language fallback with injected locales, tap-to-explain labels and values, collapse/expand, pull-to-refresh, load error + recovery, permission notices and actions for location/phone/Bluetooth, older Android without Bluetooth permission, failed permission request, external IP button-only behavior, IPv6-only failure, failed/exception/pending external IP states, lifecycle resume refresh, empty snapshot empty states. |
 
 Shared test helpers:
 
@@ -83,6 +84,12 @@ and Bluetooth available. Some rows need other conditions noted below.
       and the app version at the bottom. Choosing a mode applies it, closes the
       drawer, and survives closing and reopening the app. Menu options match the
       system light/dark setting when **System default** is selected.
+- [ ] The drawer also has a **Language** list. It shows only languages that
+      have translations: today that means **English** only, with no Hebrew or
+      Arabic entry. Once a translation ARB file is added, its language appears
+      here; choosing a right-to-left one (עברית or العربية) mirrors the layout
+      (drawer, cards, rows, dialogs) and choosing English restores
+      left-to-right. The choice survives closing and reopening the app.
 - [ ] Detail labels and technical values (for example LTE, 5G NR, Wi-Fi
       standard, security, SIM state) are underlined; tapping one opens a dialog
       with a plain-language explanation, and **Close** dismisses it.

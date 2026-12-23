@@ -20,6 +20,7 @@ import io.flutter.plugin.common.MethodChannel
  * - `requestPermission` shows Android's runtime permission dialog for a named group.
  * - `openAppSettings` opens this app's system settings page.
  * - `getThemeMode` / `setThemeMode` read and save the system/light/dark choice.
+ * - `getLanguageCode` / `setLanguageCode` read and save the interface language.
  * - `getAppVersion` returns the Android version name shown in the drawer.
  *
  * It also forwards resume/pause and permission-result events to
@@ -77,6 +78,20 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "getAppVersion" -> result.success(readAppVersion())
+                "getLanguageCode" -> result.success(readLanguageCode())
+                "setLanguageCode" -> {
+                    val code = call.argument<String>("code")
+                    if (code != null && code in LANGUAGE_CODES) {
+                        saveLanguageCode(code)
+                        result.success(null)
+                    } else {
+                        result.error(
+                            "INVALID_ARGUMENT",
+                            "Unknown language code: $code",
+                            null,
+                        )
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -210,6 +225,23 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun readLanguageCode(): String {
+        val savedCode = getSharedPreferences(PREFERENCES_NAME, MODE_PRIVATE)
+            .getString(LANGUAGE_CODE_KEY, LANGUAGE_CODE_ENGLISH)
+        return if (savedCode != null && savedCode in LANGUAGE_CODES) {
+            savedCode
+        } else {
+            LANGUAGE_CODE_ENGLISH
+        }
+    }
+
+    private fun saveLanguageCode(code: String) {
+        getSharedPreferences(PREFERENCES_NAME, MODE_PRIVATE)
+            .edit()
+            .putString(LANGUAGE_CODE_KEY, code)
+            .apply()
+    }
+
     companion object {
         private const val CONNECTIVITY_CHANNEL = "com.linesip.andoconn/connectivity"
         private const val PERMISSION_REQUEST_CODE = 4721
@@ -223,5 +255,8 @@ class MainActivity : FlutterActivity() {
             THEME_MODE_LIGHT,
             THEME_MODE_DARK,
         )
+        private const val LANGUAGE_CODE_KEY = "language_code"
+        private const val LANGUAGE_CODE_ENGLISH = "en"
+        private val LANGUAGE_CODES = setOf("en", "he", "ar")
     }
 }

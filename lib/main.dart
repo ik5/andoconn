@@ -6,6 +6,7 @@ import 'connectivity/connectivity_service.dart';
 import 'connectivity/external_ip_service.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'settings/app_settings_service.dart';
+import 'settings/language_options.dart';
 import 'ui/connectivity_dashboard_page.dart';
 
 void main() {
@@ -16,18 +17,25 @@ void main() {
 ///
 /// The services are constructor parameters with production defaults so widget
 /// tests can inject fakes without touching Android channels or the network.
-/// The theme mode starts as system and uses the remembered choice when loaded.
+/// Theme mode and language start from their defaults and use the remembered
+/// choices when loaded. The language choice sets the layout direction; text
+/// stays English until translations are added.
 class AndoConnApp extends StatefulWidget {
   const AndoConnApp({
     super.key,
     this.connectivityService = const ConnectivityService(),
     this.externalIpService = const ExternalIpService(),
     this.appSettingsService = const AppSettingsService(),
+    this.supportedLocales = AppLocalizations.supportedLocales,
   });
 
   final ConnectivityService connectivityService;
   final ExternalIpService externalIpService;
   final AppSettingsService appSettingsService;
+
+  /// Languages the app can display. Defaults to the generated localization
+  /// list; tests override it to model a future translation being available.
+  final List<Locale> supportedLocales;
 
   @override
   State<AndoConnApp> createState() => _AndoConnAppState();
@@ -35,6 +43,7 @@ class AndoConnApp extends StatefulWidget {
 
 class _AndoConnAppState extends State<AndoConnApp> {
   ThemeMode _themeMode = ThemeMode.system;
+  String _languageCode = defaultLanguageCode;
   String? _appVersion;
 
   @override
@@ -45,11 +54,26 @@ class _AndoConnAppState extends State<AndoConnApp> {
 
   Future<void> _loadSettings() async {
     ThemeMode themeMode = ThemeMode.system;
+    String languageCode = defaultLanguageCode;
     String? appVersion;
     try {
       themeMode = await widget.appSettingsService.loadThemeMode();
     } catch (error) {
       debugPrint('Could not load theme mode: $error');
+    }
+    try {
+      languageCode = await widget.appSettingsService.loadLanguageCode();
+    } catch (error) {
+      debugPrint('Could not load language code: $error');
+    }
+    // A remembered language can disappear if its translation is removed.
+    final List<LanguageOption> availableLanguages = availableLanguageOptions(
+      widget.supportedLocales,
+    );
+    if (!availableLanguages.any(
+      (LanguageOption option) => option.code == languageCode,
+    )) {
+      languageCode = availableLanguages.first.code;
     }
     try {
       appVersion = await widget.appSettingsService.loadAppVersion();
@@ -61,6 +85,7 @@ class _AndoConnAppState extends State<AndoConnApp> {
     }
     setState(() {
       _themeMode = themeMode;
+      _languageCode = languageCode;
       _appVersion = appVersion;
     });
   }
@@ -76,6 +101,20 @@ class _AndoConnAppState extends State<AndoConnApp> {
       await widget.appSettingsService.saveThemeMode(mode);
     } catch (error) {
       debugPrint('Could not save theme mode: $error');
+    }
+  }
+
+  Future<void> _changeLanguageCode(String code) async {
+    if (code == _languageCode) {
+      return;
+    }
+    setState(() {
+      _languageCode = code;
+    });
+    try {
+      await widget.appSettingsService.saveLanguageCode(code);
+    } catch (error) {
+      debugPrint('Could not save language code: $error');
     }
   }
 
@@ -98,13 +137,25 @@ class _AndoConnAppState extends State<AndoConnApp> {
       darkTheme: ThemeData(colorScheme: darkColorScheme, useMaterial3: true),
       themeMode: _themeMode,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: widget.supportedLocales,
+      // The English localization stays active because no translations exist
+      // yet, but the saved language choice still decides layout direction.
+      builder: (BuildContext context, Widget? child) {
+        return Directionality(
+          textDirection: textDirectionForLanguageCode(_languageCode),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: ConnectivityDashboardPage(
         connectivityService: widget.connectivityService,
         externalIpService: widget.externalIpService,
         themeMode: _themeMode,
         onThemeModeChanged: (ThemeMode mode) =>
             unawaited(_changeThemeMode(mode)),
+        languageCode: _languageCode,
+        onLanguageCodeChanged: (String code) =>
+            unawaited(_changeLanguageCode(code)),
+        availableLanguages: availableLanguageOptions(widget.supportedLocales),
         appVersion: _appVersion,
       ),
     );

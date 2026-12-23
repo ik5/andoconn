@@ -17,6 +17,8 @@ or Bluetooth devices. The only actions a user can take are:
 - pull down to refresh the snapshot;
 - expand or collapse a section;
 - open the menu to choose System default, Light, or Dark appearance;
+- open the menu to choose a language (only languages with translations are
+  listed; a right-to-left language such as Hebrew or Arabic mirrors the layout);
 - tap an underlined label or technical value to read its explanation;
 - answer Android permission prompts;
 - open Android's settings page for the app;

@@ -6,6 +6,7 @@ import '../connectivity/connectivity_models.dart';
 import '../connectivity/connectivity_service.dart';
 import '../connectivity/external_ip_service.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../settings/language_options.dart';
 import 'sections/addresses_section.dart';
 import 'sections/bluetooth_section.dart';
 import 'sections/cellular_section.dart';
@@ -30,6 +31,9 @@ class ConnectivityDashboardPage extends StatefulWidget {
     this.externalIpService = const ExternalIpService(),
     required this.themeMode,
     required this.onThemeModeChanged,
+    required this.languageCode,
+    required this.onLanguageCodeChanged,
+    required this.availableLanguages,
     this.appVersion,
   });
 
@@ -37,6 +41,9 @@ class ConnectivityDashboardPage extends StatefulWidget {
   final ExternalIpService externalIpService;
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeModeChanged;
+  final String languageCode;
+  final ValueChanged<String> onLanguageCodeChanged;
+  final List<LanguageOption> availableLanguages;
   final String? appVersion;
 
   @override
@@ -201,6 +208,9 @@ class _ConnectivityDashboardPageState extends State<ConnectivityDashboardPage>
       drawer: _AppDrawer(
         themeMode: widget.themeMode,
         onThemeModeChanged: widget.onThemeModeChanged,
+        languageCode: widget.languageCode,
+        onLanguageCodeChanged: widget.onLanguageCodeChanged,
+        availableLanguages: widget.availableLanguages,
         appVersion: widget.appVersion,
       ),
       body: _buildBody(context),
@@ -335,11 +345,17 @@ class _AppDrawer extends StatelessWidget {
   const _AppDrawer({
     required this.themeMode,
     required this.onThemeModeChanged,
+    required this.languageCode,
+    required this.onLanguageCodeChanged,
+    required this.availableLanguages,
     required this.appVersion,
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeModeChanged;
+  final String languageCode;
+  final ValueChanged<String> onLanguageCodeChanged;
+  final List<LanguageOption> availableLanguages;
   final String? appVersion;
 
   @override
@@ -387,6 +403,35 @@ class _AppDrawer extends StatelessWidget {
                     selected: themeMode == ThemeMode.dark,
                     onThemeModeChanged: onThemeModeChanged,
                   ),
+                  const Divider(),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                    child: Text(
+                      localizations.languageTitle,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (availableLanguages.any(
+                    (LanguageOption option) => option.isRightToLeft,
+                  ))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        localizations.languageDirectionNote,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  for (final LanguageOption option in availableLanguages)
+                    _LanguageTile(
+                      option: option,
+                      selected: option.code == languageCode,
+                      onLanguageCodeChanged: onLanguageCodeChanged,
+                    ),
                 ],
               ),
             ),
@@ -435,6 +480,39 @@ class _ThemeModeTile extends StatelessWidget {
       selected: selected,
       onTap: () {
         onThemeModeChanged(mode);
+        Navigator.of(context).pop();
+      },
+    );
+  }
+}
+
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({
+    required this.option,
+    required this.selected,
+    required this.onLanguageCodeChanged,
+  });
+
+  final LanguageOption option;
+  final bool selected;
+  final ValueChanged<String> onLanguageCodeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return ListTile(
+      leading: Icon(
+        option.isRightToLeft
+            ? Icons.format_textdirection_r_to_l
+            : Icons.format_textdirection_l_to_r,
+      ),
+      title: Text(option.nativeName),
+      trailing: selected
+          ? Icon(Icons.check, color: theme.colorScheme.primary)
+          : null,
+      selected: selected,
+      onTap: () {
+        onLanguageCodeChanged(option.code);
         Navigator.of(context).pop();
       },
     );

@@ -1255,6 +1255,18 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get themeDark;
 
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// No description provided for @languageDirectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hebrew and Arabic switch the layout to right-to-left. Interface text stays English until translations are added.'**
+  String get languageDirectionNote;
+
   /// No description provided for @versionValue.
   ///
   /// In en, this message translates to:

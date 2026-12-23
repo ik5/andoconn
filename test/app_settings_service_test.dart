@@ -75,4 +75,34 @@ void main() {
     expect(await service.loadAppVersion(), '1.0.0');
     expect(methodName, 'getAppVersion');
   });
+
+  test('loadLanguageCode keeps known codes and defaults others', () async {
+    final Map<Object?, String> expected = <Object?, String>{
+      'en': 'en',
+      'he': 'he',
+      'ar': 'ar',
+      'future': 'en',
+      null: 'en',
+    };
+    for (final MapEntry<Object?, String> entry in expected.entries) {
+      setHandler((MethodCall call) async {
+        expect(call.method, 'getLanguageCode');
+        return entry.key;
+      });
+      expect(await service.loadLanguageCode(), entry.value);
+    }
+  });
+
+  test('saveLanguageCode sends the code', () async {
+    MethodCall? receivedCall;
+    setHandler((MethodCall call) async {
+      receivedCall = call;
+      return null;
+    });
+
+    await service.saveLanguageCode('he');
+
+    expect(receivedCall?.method, 'setLanguageCode');
+    expect(receivedCall?.arguments, <String, Object>{'code': 'he'});
+  });
 }
