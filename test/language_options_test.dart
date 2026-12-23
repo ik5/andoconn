@@ -36,5 +36,14 @@ void main() {
     expect(availableCodes(<Locale>[Locale('ar')]), <String>['ar']);
     expect(availableCodes(<Locale>[Locale('en', 'US')]), <String>['en']);
     expect(availableCodes(<Locale>[Locale('fr')]), isEmpty);
+    expect(availableCodes(<Locale>[Locale('pt')]), <String>['pt']);
+    expect(availableCodes(<Locale>[Locale('pt'), Locale('pt', 'BR')]), <String>[
+      'pt',
+      'pt_BR',
+    ]);
+    expect(availableCodes(<Locale>[Locale('ru'), Locale('uk')]), <String>[
+      'ru',
+      'uk',
+    ]);
   });
 }

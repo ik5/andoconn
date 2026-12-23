@@ -715,6 +715,7 @@ void main() {
     await _pumpApp(
       tester,
       connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
+      supportedLocales: <Locale>[Locale('en')],
     );
 
     await tester.tap(find.byIcon(Icons.menu));
@@ -809,6 +810,7 @@ void main() {
       tester,
       connectivityService: FakeConnectivityService(snapshot: sampleSnapshot()),
       appSettingsService: settings,
+      supportedLocales: <Locale>[Locale('en')],
     );
 
     expect(
