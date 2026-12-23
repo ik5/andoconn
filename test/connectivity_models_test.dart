@@ -120,12 +120,15 @@ void main() {
       expect(fix.speedMetersPerSecond, 0.0);
       expect(fix.bearingDegrees, 90.0);
       expect(fix.timestampMillis, 1700000000000);
+      expect(fix.mocked, isFalse);
       expect(location.gnss!.satelliteCount, 12);
       expect(location.gnss!.usedInFixCount, 8);
       expect(location.gnss!.constellationCounts, <String, int>{
         'GPS': 6,
         'GALILEO': 6,
       });
+      expect(location.gnss!.averageCn0DbHz, 31.5);
+      expect(location.gnss!.constellationAverageCn0DbHz['GPS'], 33.2);
     });
 
     test('parses an eSIM flag and leaves it null when unavailable', () {

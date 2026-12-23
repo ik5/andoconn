@@ -137,12 +137,18 @@ Map<String, Object?> sampleSnapshotMap({
           'speedMetersPerSecond': 0.0,
           'bearingDegrees': 90.0,
           'timestampMillis': 1700000000000,
+          'mocked': false,
         },
       ],
       'gnss': <String, Object?>{
         'satelliteCount': 12,
         'usedInFixCount': 8,
         'constellationCounts': <String, int>{'GPS': 6, 'GALILEO': 6},
+        'averageCn0DbHz': 31.5,
+        'constellationAverageCn0DbHz': <String, double>{
+          'GPS': 33.2,
+          'GALILEO': 29.8,
+        },
       },
     },
   };

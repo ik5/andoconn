@@ -112,10 +112,11 @@ It never starts a scan and deliberately omits hardware device addresses.
 ### `LocationSnapshotReader.kt`
 
 Reads location service/provider flags, last known locations (only when a
-location permission is granted), and live GNSS satellite counts. GNSS updates
-arrive through a `GnssStatus.Callback` that is registered only while fine
-location is granted and the app is resumed. `unregisterGnssCallback()` both
-unregisters and clears cached counts.
+location permission is granted, including a mock-location flag), and live GNSS
+satellite counts and signal quality. GNSS updates arrive through a
+`GnssStatus.Callback` that is registered only while fine location is granted and
+the app is resumed. `unregisterGnssCallback()` both unregisters and clears cached
+counts and signal averages.
 
 ## Dart side
 

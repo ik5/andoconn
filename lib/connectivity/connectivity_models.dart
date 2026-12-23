@@ -554,6 +554,7 @@ class LocationFixSnapshot {
     required this.speedMetersPerSecond,
     required this.bearingDegrees,
     required this.timestampMillis,
+    required this.mocked,
   });
 
   final String? provider;
@@ -564,6 +565,7 @@ class LocationFixSnapshot {
   final double? speedMetersPerSecond;
   final double? bearingDegrees;
   final int? timestampMillis;
+  final bool? mocked;
 
   factory LocationFixSnapshot.fromMap(Map<String, dynamic> map) {
     return LocationFixSnapshot(
@@ -575,6 +577,7 @@ class LocationFixSnapshot {
       speedMetersPerSecond: _doubleOrNull(map['speedMetersPerSecond']),
       bearingDegrees: _doubleOrNull(map['bearingDegrees']),
       timestampMillis: _intOrNull(map['timestampMillis']),
+      mocked: _boolOrNull(map['mocked']),
     );
   }
 }
@@ -585,11 +588,15 @@ class GnssSnapshot {
     required this.satelliteCount,
     required this.usedInFixCount,
     required this.constellationCounts,
+    required this.averageCn0DbHz,
+    required this.constellationAverageCn0DbHz,
   });
 
   final int? satelliteCount;
   final int? usedInFixCount;
   final Map<String, int> constellationCounts;
+  final double? averageCn0DbHz;
+  final Map<String, double> constellationAverageCn0DbHz;
 
   factory GnssSnapshot.fromMap(Map<String, dynamic> map) {
     final Map<String, int> constellationCounts = <String, int>{};
@@ -599,10 +606,19 @@ class GnssSnapshot {
         constellationCounts[key] = count;
       }
     });
+    final Map<String, double> constellationAverageCn0 = <String, double>{};
+    _stringKeyedMap(map['constellationAverageCn0DbHz']).forEach((key, value) {
+      final double? average = _doubleOrNull(value);
+      if (average != null) {
+        constellationAverageCn0[key] = average;
+      }
+    });
     return GnssSnapshot(
       satelliteCount: _intOrNull(map['satelliteCount']),
       usedInFixCount: _intOrNull(map['usedInFixCount']),
       constellationCounts: Map.unmodifiable(constellationCounts),
+      averageCn0DbHz: _doubleOrNull(map['averageCn0DbHz']),
+      constellationAverageCn0DbHz: Map.unmodifiable(constellationAverageCn0),
     );
   }
 }

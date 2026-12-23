@@ -110,6 +110,10 @@ void main() {
     expect(find.text('GPS: 6\nGalileo: 6'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('8'), findsOneWidget);
+    await _scrollToText(tester, 'Average signal (C/N0 dB-Hz)');
+    expect(find.text('31.5'), findsOneWidget);
+    await _scrollToText(tester, 'Mock location');
+    expect(find.text('Mock location'), findsOneWidget);
 
     await _scrollToText(tester, 'External IP');
     expect(find.text('Not checked yet'), findsOneWidget);

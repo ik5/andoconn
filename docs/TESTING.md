@@ -195,7 +195,9 @@ and Bluetooth available. Some rows need other conditions noted below.
 - [ ] With location permission denied: Location card shows the permission
       notice; last known fixes and GNSS counts are unavailable, not stale.
 - [ ] Grant precise location outdoors, wait 10–20 seconds: GNSS satellite count,
-      used-in-fix count, and constellations appear.
+      used-in-fix count, constellations, and average C/N0 appear.
+- [ ] If a mock-location app is active: the fix shows **Mock location: Yes**;
+      with real hardware it shows **No**.
 - [ ] Write down the counts. Press Home, revoke location permission in Android
       settings (or turn off the app's location in settings), and reopen the app:
       satellite rows must show **Not available**, not the old counts. (This is

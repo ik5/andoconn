@@ -39,8 +39,9 @@ cover building, installing, debugging, testing, and how the pieces fit together.
   devices (device lists are counted and collapsed when they hold more than one
   entry).
 - **Location & GPS**: location service and provider state, last known location
-  fixes (counted and collapsed when there is more than one), and GNSS satellite
-  counts.
+  fixes (counted and collapsed when there is more than one; includes a mock
+  location flag), GNSS satellite counts, and average signal quality per
+  constellation.
 - **External IP**: opt-in lookup of the public IPv4 and IPv6 addresses through
   `ipify.org`.
 

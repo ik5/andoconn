@@ -584,6 +584,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixTimeLabel => 'Fix time';
 
   @override
+  String get mockLocationLabel => 'Mock location';
+
+  @override
   String get noLocationFixes => 'No location fix available';
 
   @override
@@ -597,6 +600,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get constellationsLabel => 'Constellations';
+
+  @override
+  String get averageCn0Label => 'Average signal (C/N0 dB-Hz)';
+
+  @override
+  String get constellationAverageCn0Label =>
+      'Constellation signal (C/N0 dB-Hz)';
 
   @override
   String get constellationGps => 'GPS';
@@ -1363,4 +1373,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get glossaryUpstreamBandwidth =>
       'Android\'s estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.';
+
+  @override
+  String get glossaryAverageCn0 =>
+      'Average carrier-to-noise density (C/N0) across visible satellites, in dB-Hz. Higher values mean a cleaner satellite signal.';
+
+  @override
+  String get glossaryConstellationAverageCn0 =>
+      'Average C/N0 for each satellite constellation. Higher values mean a cleaner signal for that system.';
+
+  @override
+  String get glossaryMockLocation =>
+      'Whether this location came from a mock location app instead of real hardware. Mock locations are useful for testing but are not a real position.';
 }

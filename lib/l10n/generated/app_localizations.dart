@@ -1189,6 +1189,12 @@ abstract class AppLocalizations {
   /// **'Fix time'**
   String get fixTimeLabel;
 
+  /// No description provided for @mockLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock location'**
+  String get mockLocationLabel;
+
   /// No description provided for @noLocationFixes.
   ///
   /// In en, this message translates to:
@@ -1218,6 +1224,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Constellations'**
   String get constellationsLabel;
+
+  /// No description provided for @averageCn0Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Average signal (C/N0 dB-Hz)'**
+  String get averageCn0Label;
+
+  /// No description provided for @constellationAverageCn0Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellation signal (C/N0 dB-Hz)'**
+  String get constellationAverageCn0Label;
 
   /// No description provided for @constellationGps.
   ///
@@ -2406,6 +2424,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Android\'s estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.'**
   String get glossaryUpstreamBandwidth;
+
+  /// No description provided for @glossaryAverageCn0.
+  ///
+  /// In en, this message translates to:
+  /// **'Average carrier-to-noise density (C/N0) across visible satellites, in dB-Hz. Higher values mean a cleaner satellite signal.'**
+  String get glossaryAverageCn0;
+
+  /// No description provided for @glossaryConstellationAverageCn0.
+  ///
+  /// In en, this message translates to:
+  /// **'Average C/N0 for each satellite constellation. Higher values mean a cleaner signal for that system.'**
+  String get glossaryConstellationAverageCn0;
+
+  /// No description provided for @glossaryMockLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this location came from a mock location app instead of real hardware. Mock locations are useful for testing but are not a real position.'**
+  String get glossaryMockLocation;
 }
 
 class _AppLocalizationsDelegate

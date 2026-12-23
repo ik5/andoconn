@@ -96,6 +96,10 @@ String? glossaryDescriptionForLabel(
     localizations.speedLabel: localizations.glossarySpeed,
     localizations.bearingLabel: localizations.glossaryBearing,
     localizations.fixTimeLabel: localizations.glossaryFixTime,
+    localizations.averageCn0Label: localizations.glossaryAverageCn0,
+    localizations.constellationAverageCn0Label:
+        localizations.glossaryConstellationAverageCn0,
+    localizations.mockLocationLabel: localizations.glossaryMockLocation,
     localizations.satellitesVisibleLabel:
         localizations.glossarySatellitesVisible,
     localizations.satellitesUsedLabel: localizations.glossarySatellitesUsed,

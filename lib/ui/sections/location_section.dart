@@ -101,10 +101,40 @@ class LocationSection extends StatelessWidget {
               label: localizations.constellationsLabel,
               value: _formatConstellations(localizations, location.gnss),
             ),
+            DetailRow(
+              label: localizations.averageCn0Label,
+              value: formatDecimal(
+                location.gnss?.averageCn0DbHz,
+                fractionDigits: 1,
+              ),
+            ),
+            DetailRow(
+              label: localizations.constellationAverageCn0Label,
+              value: _formatConstellationAverageCn0(
+                localizations,
+                location.gnss,
+              ),
+            ),
           ],
         ),
       ],
     );
+  }
+
+  String? _formatConstellationAverageCn0(
+    AppLocalizations localizations,
+    GnssSnapshot? gnss,
+  ) {
+    if (gnss == null || gnss.constellationAverageCn0DbHz.isEmpty) {
+      return null;
+    }
+    return gnss.constellationAverageCn0DbHz.entries
+        .map(
+          (entry) =>
+              '${localizeConstellationName(localizations, entry.key) ?? entry.key}: '
+              '${formatDecimal(entry.value, fractionDigits: 1)}',
+        )
+        .join('\n');
   }
 
   String? _formatConstellations(
@@ -166,6 +196,10 @@ class _LocationFixDetails extends StatelessWidget {
         DetailRow(
           label: localizations.fixTimeLabel,
           value: formatTimestamp(context, fix.timestampMillis),
+        ),
+        DetailRow(
+          label: localizations.mockLocationLabel,
+          value: localizeBoolean(localizations, fix.mocked),
         ),
       ],
     );

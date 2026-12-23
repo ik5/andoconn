@@ -253,11 +253,14 @@
   "speedLabel": "Speed (m/s)",
   "bearingLabel": "Bearing (°)",
   "fixTimeLabel": "Fix time",
+  "mockLocationLabel": "Mock location",
   "noLocationFixes": "No location fix available",
   "gnssGroupTitle": "GNSS / satellites",
   "satellitesVisibleLabel": "Satellites in view",
   "satellitesUsedLabel": "Used in fix",
   "constellationsLabel": "Constellations",
+  "averageCn0Label": "Average signal (C/N0 dB-Hz)",
+  "constellationAverageCn0Label": "Constellation signal (C/N0 dB-Hz)",
   "constellationGps": "GPS",
   "constellationGlonass": "GLONASS",
   "constellationBeidou": "BeiDou",
@@ -462,5 +465,8 @@
   "glossaryGpsHardware": "Whether this device has GPS (satellite positioning) hardware.",
   "glossaryEsimCapable": "Whether this device has an enabled eSIM chip. Checking this needs Android 9 or newer and never reads the EID or a profile identifier.",
   "glossaryDownstreamBandwidth": "Android's estimated downstream (download) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.",
-  "glossaryUpstreamBandwidth": "Android's estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test."
+  "glossaryUpstreamBandwidth": "Android's estimated upstream (upload) bandwidth for this network in kilobits per second. It is an estimate, not a speed test.",
+  "glossaryAverageCn0": "Average carrier-to-noise density (C/N0) across visible satellites, in dB-Hz. Higher values mean a cleaner satellite signal.",
+  "glossaryConstellationAverageCn0": "Average C/N0 for each satellite constellation. Higher values mean a cleaner signal for that system.",
+  "glossaryMockLocation": "Whether this location came from a mock location app instead of real hardware. Mock locations are useful for testing but are not a real position."
 }

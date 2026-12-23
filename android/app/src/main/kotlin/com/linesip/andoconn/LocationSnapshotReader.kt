@@ -27,6 +27,8 @@ class LocationSnapshotReader(private val context: Context) {
     private var gnssSatelliteCount: Int? = null
     private var gnssUsedInFixCount: Int? = null
     private val gnssConstellationCounts = linkedMapOf<String, Int>()
+    private var gnssAverageCn0DbHz: Double? = null
+    private val gnssConstellationAverageCn0 = linkedMapOf<String, Double>()
 
     /**
      * Registers the GNSS callback when fine location is granted, or disconnects
@@ -93,6 +95,8 @@ class LocationSnapshotReader(private val context: Context) {
         gnssSatelliteCount = null
         gnssUsedInFixCount = null
         gnssConstellationCounts.clear()
+        gnssAverageCn0DbHz = null
+        gnssConstellationAverageCn0.clear()
     }
 
     private fun updateGnssStatus(status: GnssStatus) {
@@ -100,6 +104,8 @@ class LocationSnapshotReader(private val context: Context) {
         // and group all visible satellites by constellation for the UI.
         var usedInFix = 0
         val constellationCounts = linkedMapOf<String, Int>()
+        val constellationCn0Sums = linkedMapOf<String, Double>()
+        var cn0Sum = 0.0
         for (satelliteIndex in 0 until status.satelliteCount) {
             if (status.usedInFix(satelliteIndex)) {
                 usedInFix += 1
@@ -109,11 +115,28 @@ class LocationSnapshotReader(private val context: Context) {
             )
             constellationCounts[constellationName] =
                 (constellationCounts[constellationName] ?: 0) + 1
+            val cn0DbHz = status.getCn0DbHz(satelliteIndex).toDouble()
+            cn0Sum += cn0DbHz
+            constellationCn0Sums[constellationName] =
+                (constellationCn0Sums[constellationName] ?: 0.0) + cn0DbHz
         }
         gnssSatelliteCount = status.satelliteCount
         gnssUsedInFixCount = usedInFix
         gnssConstellationCounts.clear()
         gnssConstellationCounts.putAll(constellationCounts)
+        gnssAverageCn0DbHz = if (status.satelliteCount > 0) {
+            cn0Sum / status.satelliteCount
+        } else {
+            null
+        }
+        gnssConstellationAverageCn0.clear()
+        constellationCn0Sums.forEach { (constellationName, cn0Sums) ->
+            val satellites = constellationCounts[constellationName] ?: 0
+            if (satellites > 0) {
+                gnssConstellationAverageCn0[constellationName] =
+                    cn0Sums / satellites
+            }
+        }
     }
 
     private fun readConstellationName(constellationType: Int): String {
@@ -187,6 +210,9 @@ class LocationSnapshotReader(private val context: Context) {
                 "satelliteCount" to satelliteCount,
                 "usedInFixCount" to (gnssUsedInFixCount ?: 0),
                 "constellationCounts" to LinkedHashMap(gnssConstellationCounts),
+                "averageCn0DbHz" to gnssAverageCn0DbHz,
+                "constellationAverageCn0DbHz" to
+                    LinkedHashMap(gnssConstellationAverageCn0),
             )
         }
 
@@ -233,6 +259,12 @@ class LocationSnapshotReader(private val context: Context) {
     }
 
     private fun readLocation(location: Location): Map<String, Any?> {
+        val mocked = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            location.isMock
+        } else {
+            @Suppress("DEPRECATION")
+            location.isFromMockProvider
+        }
         return mapOf(
             "provider" to location.provider,
             "latitude" to location.latitude,
@@ -242,6 +274,7 @@ class LocationSnapshotReader(private val context: Context) {
             "speedMetersPerSecond" to if (location.hasSpeed()) location.speed.toDouble() else null,
             "bearingDegrees" to if (location.hasBearing()) location.bearing.toDouble() else null,
             "timestampMillis" to location.time,
+            "mocked" to mocked,
         )
     }
 }
