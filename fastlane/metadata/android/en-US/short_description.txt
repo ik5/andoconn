@@ -1,1 +1,1 @@
-Read-only connectivity and network dashboard
+Detailed connectivity and network dashboard viewer

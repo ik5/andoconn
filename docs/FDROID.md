@@ -3,65 +3,59 @@
 This page lists what is already in the repository for F-Droid and what still
 needs to be done outside the repository before submitting AndoConn.
 
+The build recipe to copy into
+[fdroiddata](https://gitlab.com/fdroid/fdroiddata) is
+`docs/fdroiddata/com.linesip.andoconn.yml.template`.
+
 ## Ready in the repository
 
 - **License:** GPL-3.0-only. The full license text is in `LICENSE`, and the
   README states the same license.
 - **Application ID:** `com.linesip.andoconn`, app label `AndoConn`.
 - **Minimum Android:** 7.0 (API 24), declared in `android/app/build.gradle.kts`.
+- **Public source:** https://github.com/ik5/andoconn
+- **Version:** `1.0.0+1` in `pubspec.yaml` (version name `1.0.0`, version code
+  `1`). Changelog: `fastlane/metadata/android/en-US/changelogs/1.txt`.
+- **Flutter version pin:** `flutter.version` contains `3.50.3`. The F-Droid
+  recipe checks out that tag from the Flutter srclib.
 - **No third-party connectivity plugins:** connectivity comes from the Kotlin
-  platform channel and public Android APIs, so there is no proprietary or
-  unmaintained plugin dependency for F-Droid reviewers to check.
-- **No tracking, ads, or analytics.**
+  platform channel and public Android APIs.
+- **No tracking, ads, or analytics.** Direct dependencies are Flutter, `intl`,
+  and `material_ui` (BSD-3-Clause).
+- **Launcher and listing icon:** source artwork is
+  `fastlane/metadata/android/en-US/images/icon.png` (512×512 PNG, GPL-3.0-only
+  with the rest of the project). Android launcher mipmaps are generated from
+  that file.
 - **F-Droid store metadata** under `fastlane/metadata/android/en-US/`:
   - `title.txt`
   - `short_description.txt` (max 80 characters)
   - `full_description.txt`
   - `changelogs/1.txt`
+  - `images/icon.png`
+  - `images/phoneScreenshots/1.png`, `2.png`, `3.png`
 - **Documentation:** build, install, test, debug, architecture, and bug-fix
   examples live in this `docs/` folder and are linked from `README.md`.
-- **Fastlane metadata structure** is the standard layout F-Droid reads. Adding
-  another locale means adding another `<locale>/` folder with the same files.
 
 ## Still needed before an inclusion request
 
-These are not code bugs, but they block a submission:
-
-1. **Publish the source in a public Git repository.** F-Droid builds from
-   source at a tagged version. The working repository here has no commits or
-   remote yet. Create a repository (for example on Codeberg, GitLab, GitHub, or
-   a self-hosted service), commit the source, and create a version tag such as
-   `v1.0.0`.
-2. **Add a version and changelog entry.** Set `version:` in `pubspec.yaml` (for
-   example `1.0.0+1`) and make sure
-   `fastlane/metadata/android/en-US/changelogs/1.txt` corresponds to version
-   code `1`. Each new version code needs a matching `<versionCode>.txt`
-   changelog file when updating.
-3. **Replace the launcher icon.** The project currently uses the default Flutter
-   template icon. Create a distinct icon, generate Android mipmaps, and include
-   the source asset in the repository so the license covers it.
-4. **Take screenshots.** F-Droid expects phone screenshots (usually at least two;
-   PNG, portrait, no status bar secrets). Do not include real SSID names,
-   carrier account details, phone numbers, or precise location in screenshots.
-5. **Check the build from a clean checkout.** On a fresh clone, run:
+1. **Commit the listing files and icon mipmaps**, then create and push an
+   annotated tag such as `v1.0.0` on that commit.
+2. **Fill `commit:` in the YAML template** with the full hash of the tagged
+   commit (`git rev-parse v1.0.0`).
+3. **Copy the YAML** to `metadata/com.linesip.andoconn.yml` in a fork of
+   fdroiddata and open a merge request. Do not put `Name`, `Summary`, or
+   `Description` in the YAML; F-Droid reads those from fastlane.
+4. **On a fresh clone of the tagged commit**, confirm:
 
    ```sh
-   flutter pub get
+   flutter pub get --enforce-lockfile
    flutter gen-l10n
    flutter analyze
    flutter test
    flutter build apk --release
    ```
 
-   Confirm the built APK version matches the tag and `pubspec.yaml`.
-6. **Verify dependencies and licenses.** Check `pubspec.lock` for packages used
-   by the app. The app currently depends on Flutter, `intl`, and `material_ui`
-   (plus transitive Flutter/Dart packages). Confirm they are FOSS-compatible
-   and note any non-code assets and their licenses.
-7. **Submit an inclusion request** following F-Droid's current instructions
-   (usually an issue in the F-Droid/RFP tracker with repository URL, tag,
-   license, description, and metadata confirmation). Keep the app ID, signing,
-   and upstream repository URL available for updates.
+   The APK version must match `pubspec.yaml` (`1.0.0`, version code `1`).
 
 ## Release signing notes
 
@@ -85,7 +79,8 @@ your own release keystore outside the repository (never commit keys or
   counters, no telemetry.
 - External IP requests go only to `api.ipify.org` / `api6.ipify.org` and only
   when the button is pressed.
-- Builds reproducibly using the documented Flutter version and Android SDK.
+- Builds using Flutter `3.50.3` from `flutter.version` and a current Android
+  SDK.
 
 ## Anti-features
 

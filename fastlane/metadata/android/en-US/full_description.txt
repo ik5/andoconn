@@ -1,4 +1,4 @@
-AndoConn is a read-only connectivity and network information dashboard for Android.
+AndoConn is a detailed connectivity and network information dashboard for Android.
 
 It displays information exposed by public Android APIs without changing device settings or running active scans:
 
