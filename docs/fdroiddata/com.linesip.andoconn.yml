@@ -1,0 +1,41 @@
+Categories:
+    - Connectivity
+License: GPL-3.0-only
+AuthorName: ik5
+SourceCode: https://github.com/ik5/andoconn
+IssueTracker: https://github.com/ik5/andoconn/issues
+
+AutoName: AndoConn
+
+RepoType: git
+Repo: https://github.com/ik5/andoconn.git
+
+Builds:
+    - versionName: 1.0.0
+      versionCode: 1
+      commit: 549dcfa25a4fa61f353b87a30fa16110eb28f561
+      sudo:
+          - apt-get update
+          - apt-get install -y openjdk-21-jdk-headless
+          - update-java-alternatives -a
+      output: build/app/outputs/flutter-apk/app-release.apk
+      srclibs:
+          - flutter@stable
+      prebuild:
+          - flutterVersion=$(tr -d '[:space:]' < flutter.version)
+          - "[[ $flutterVersion ]]"
+          - git -C $$flutter$$ checkout -f $flutterVersion
+          - export PUB_CACHE=$(pwd)/.pub-cache
+          - $$flutter$$/bin/flutter config --no-analytics
+          - $$flutter$$/bin/flutter pub get --enforce-lockfile
+      scandelete:
+          - .pub-cache
+      build:
+          - export PUB_CACHE=$(pwd)/.pub-cache
+          - $$flutter$$/bin/flutter build apk --release
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
