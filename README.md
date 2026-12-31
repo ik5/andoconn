@@ -1,5 +1,9 @@
 # AndoConn
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="AndoConn icon">
+</p>
+
 AndoConn is a read-only Android connectivity and network information dashboard
 built with Flutter. It displays connectivity data exposed by public Android APIs
 without changing device settings or running active network scans.
@@ -7,6 +11,23 @@ without changing device settings or running active network scans.
 The app is written to be approachable for developers who have not worked with
 Android before: the Kotlin and Dart code is commented, and plain-language guides
 cover building, installing, debugging, testing, and how the pieces fit together.
+
+## Screenshots
+
+The dashboard is a single scrollable list of collapsible cards. Values that
+identify a subscriber or a local address are blacked out in these captures.
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="32%" alt="Overview and Interfaces, IP and DNS cards">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="32%" alt="Cellular and SIM card with an LTE explanation dialog">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="32%" alt="Appearance and language menu">
+</p>
+
+| Screenshot | What you see |
+| --- | --- |
+| Left | Overview (airplane mode, default network, Android version, hardware features) and the start of Interfaces, IP & DNS |
+| Middle | Cellular & SIM, with a tap-for-explanation dialog on **LTE**, and Bluetooth below |
+| Right | The menu: refresh, system/light/dark appearance, language list, and version |
 
 ## Documentation
 
@@ -127,9 +148,12 @@ flutter run -d <device-id>
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-Release APKs built from this repository are currently signed with the Flutter
-debug key; do not distribute them as official releases. See
-[docs/BUILD_AND_INSTALL.md](docs/BUILD_AND_INSTALL.md) for details and
+Signed APKs for phones are on
+[GitHub Releases](https://github.com/ik5/andoconn/releases). A local
+`flutter build apk` without `android/key.properties` still uses the debug key;
+do not distribute that file. See
+[docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md),
+[docs/BUILD_AND_INSTALL.md](docs/BUILD_AND_INSTALL.md), and
 [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) if setting up a machine for
 the first time.
 
