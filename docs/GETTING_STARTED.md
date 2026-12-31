@@ -11,6 +11,12 @@ exposes through public Android APIs: active networks, interfaces, IP addresses,
 DNS settings, Wi-Fi details, SIM/cellular state, Bluetooth devices, location
 and GNSS status, and an optional external IP lookup.
 
+<p>
+  <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="32%" alt="Overview and Interfaces, IP and DNS cards">
+  <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="32%" alt="Cellular and SIM card with an LTE explanation dialog">
+  <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="32%" alt="Appearance and language menu">
+</p>
+
 The app never changes phone settings and never scans for nearby Wi-Fi networks
 or Bluetooth devices. The only actions a user can take are:
 
