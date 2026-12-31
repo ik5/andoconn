@@ -19,6 +19,7 @@ cover building, installing, debugging, testing, and how the pieces fit together.
 | Run automated tests and a manual device checklist | [docs/TESTING.md](docs/TESTING.md) |
 | See four real bugs found in this project and how they were fixed | [docs/BUG_FIX_EXAMPLES.md](docs/BUG_FIX_EXAMPLES.md) |
 | Prepare an F-Droid submission | [docs/FDROID.md](docs/FDROID.md) |
+| Publish signed APKs on a GitHub Release | [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md) |
 
 ## Features
 

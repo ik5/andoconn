@@ -50,22 +50,20 @@ flutter build apk --release --split-per-abi
 That writes files such as `app-armeabi-v7a-release.apk` and
 `app-arm64-v8a-release.apk`. Most modern phones use `arm64-v8a`.
 
-### Signing warning
+### Signing
 
-Look at `android/app/build.gradle.kts`: the release build type currently uses
-`signingConfigs.getByName("debug")`, which is the Flutter template default. That
-keeps local release builds working without setting up a keystore, but it means
-the `app-release.apk` built here is signed with the debug key.
+`android/app/build.gradle.kts` signs a release build with the debug key when
+`android/key.properties` is absent, so local `flutter run --release` still
+works. When that file is present (GitHub Actions writes it from repository
+secrets), the same release build type uses the AndoConn release keystore.
 
-- Do **not** publish or distribute an APK signed with the debug key as an
-  official release.
-- **F-Droid signs apps with its own key** after building from source; the
-  debug-signed APK is irrelevant to an F-Droid submission.
-- If you later publish your own releases outside F-Droid, create your own
-  release keystore, keep it out of git (the existing `.gitignore` already
-  ignores `key.properties` and `*.jks`/`*.keystore`), and configure a release
-  `signingConfig` in `android/app/build.gradle.kts`. Back up that key: losing it
-  means you cannot update an installed app signed with it.
+- Do **not** distribute a locally built APK that was signed with the debug key.
+- **GitHub Releases** use the release keystore. Create it once and store it in
+  Actions secrets as described in [GITHUB_RELEASES.md](GITHUB_RELEASES.md).
+  Back up that key: losing it means you cannot update an installed GitHub APK.
+- **F-Droid** signs with F-Droid’s own key after building from source. A
+  GitHub-signed APK and an F-Droid APK cannot replace each other on a phone
+  until AndoConn is uninstalled.
 
 ## Prepare the phone
 
@@ -175,7 +173,8 @@ The repository includes F-Droid store metadata under
 `fastlane/metadata/android/en-US/` (title, short description, full
 description, and changelog). The app is licensed GPL-3.0-only; see `LICENSE`.
 F-Droid builds and signs its own APK from source. See [FDROID.md](FDROID.md)
-for what is ready and what still needs doing before submission.
+for F-Droid inclusion status. See [GITHUB_RELEASES.md](GITHUB_RELEASES.md) to
+publish signed APKs on GitHub.
 
 ## Common build problems
 

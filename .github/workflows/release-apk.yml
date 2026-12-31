@@ -1,0 +1,176 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: release-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Read version metadata
+        run: |
+          set -euo pipefail
+          version_line="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1 | tr -d '"' | tr -d "'")"
+          if [[ "${version_line}" != *+* ]]; then
+            echo "pubspec.yaml version must be name+code, for example 1.0.0+1" >&2
+            exit 1
+          fi
+          version_name="${version_line%%+*}"
+          version_code="${version_line##*+}"
+          flutter_version="$(tr -d '[:space:]' < flutter.version)"
+          changelog_path="fastlane/metadata/android/en-US/changelogs/${version_code}.txt"
+          if [[ ! -f "${changelog_path}" ]]; then
+            echo "Missing ${changelog_path} for version code ${version_code}" >&2
+            exit 1
+          fi
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            if [[ "${GITHUB_REF_NAME}" != "v${version_name}" ]]; then
+              echo "Git tag ${GITHUB_REF_NAME} does not match pubspec version v${version_name}" >&2
+              exit 1
+            fi
+          fi
+          {
+            echo "VERSION_NAME=${version_name}"
+            echo "VERSION_CODE=${version_code}"
+            echo "FLUTTER_VERSION=${flutter_version}"
+            echo "CHANGELOG_PATH=${changelog_path}"
+          } >> "${GITHUB_ENV}"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install Dart and Flutter packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Write the release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "Missing GitHub Actions secret ${name}" >&2
+              missing=1
+            fi
+          done
+          if [[ "${missing}" -ne 0 ]]; then
+            exit 1
+          fi
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 -d > android/app/upload-keystore.jks
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          properties_path = Path("android/key.properties")
+          store_file = Path("android/app/upload-keystore.jks").resolve()
+          lines = [
+              f"storePassword={os.environ['ANDROID_KEYSTORE_PASSWORD']}",
+              f"keyPassword={os.environ['ANDROID_KEY_PASSWORD']}",
+              f"keyAlias={os.environ['ANDROID_KEY_ALIAS']}",
+              f"storeFile={store_file}",
+          ]
+          properties_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Build split release APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Name APKs and write release notes
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          shopt -s nullglob
+          apks=(build/app/outputs/flutter-apk/app-*-release.apk)
+          if [[ ${#apks[@]} -eq 0 ]]; then
+            echo "No split APKs were produced" >&2
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            abi="$(basename "${apk}" | sed -n 's/^app-\(.*\)-release\.apk$/\1/p')"
+            if [[ -z "${abi}" ]]; then
+              echo "Could not read ABI from ${apk}" >&2
+              exit 1
+            fi
+            cp "${apk}" "dist/andoconn-${VERSION_NAME}-${abi}.apk"
+          done
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          version_name = os.environ["VERSION_NAME"]
+          version_code = os.environ["VERSION_CODE"]
+          changelog = Path(os.environ["CHANGELOG_PATH"]).read_text(encoding="utf-8").strip()
+          notes = "\n".join(
+              [
+                  f"# AndoConn {version_name}",
+                  "",
+                  f"**Version code:** {version_code}",
+                  "",
+                  changelog,
+                  "",
+                  "## APK files",
+                  "",
+                  "Install the file that matches the phone CPU. Most phones from the last several years use **arm64-v8a**.",
+                  "",
+                  "| File | CPU |",
+                  "| --- | --- |",
+                  f"| `andoconn-{version_name}-arm64-v8a.apk` | 64-bit ARM (most phones) |",
+                  f"| `andoconn-{version_name}-armeabi-v7a.apk` | 32-bit ARM |",
+                  f"| `andoconn-{version_name}-x86_64.apk` | 64-bit x86 (emulators) |",
+                  "",
+                  "These GitHub APKs are signed with the AndoConn release key. An F-Droid build of the same app, if one exists later, is signed by F-Droid. The phone will refuse to replace one with the other until AndoConn is uninstalled.",
+                  "",
+              ]
+          )
+          Path("dist/release-notes.md").write_text(notes, encoding="utf-8")
+          PY
+
+      - name: Upload APKs as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: andoconn-${{ env.VERSION_NAME }}-apks
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION_NAME }}
+          name: AndoConn ${{ env.VERSION_NAME }}
+          body_path: dist/release-notes.md
+          files: dist/*.apk
+          fail_on_unmatched_files: true
