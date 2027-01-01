@@ -70,10 +70,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get defaultDataSubscriptionLabel =>
-      'Suscripción de datos predeterminada';
+      'Suscripción predeterminada para datos móviles';
 
   @override
-  String get defaultDataSimLabel => 'SIM de datos predeterminada';
+  String get defaultDataSimLabel => 'SIM predeterminada para datos móviles';
 
   @override
   String get androidVersionLabel => 'Versión de Android';
@@ -142,7 +142,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get transportsLabel => 'Transportes';
+  String get transportsLabel => 'Tipos de transporte';
 
   @override
   String get transportWifi => 'Wi-Fi';
@@ -163,7 +163,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get transportWifiAware => 'Wi-Fi Aware';
 
   @override
-  String get transportLowPan => 'WAN de bajo consumo';
+  String get transportLowPan => 'Red de área personal de bajo consumo (LoWPAN)';
 
   @override
   String get transportUsb => 'USB';
@@ -175,16 +175,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get transportThread => 'Thread';
 
   @override
-  String get internetCapabilityLabel => 'Capacidad de internet';
+  String get internetCapabilityLabel => 'Capacidad de acceso a internet';
 
   @override
-  String get validatedCapabilityLabel => 'Internet validado';
+  String get validatedCapabilityLabel => 'Acceso a internet verificado';
 
   @override
   String get captivePortalLabel => 'Portal cautivo';
 
   @override
-  String get meteredLabel => 'Red medida';
+  String get meteredLabel => 'Red de uso medido';
 
   @override
   String get interfaceNameLabel => 'Interfaz';
@@ -323,7 +323,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wifiSecurityEapWpa3Enterprise => 'WPA3-Enterprise';
 
   @override
-  String get wifiSecurityEapWpa3Enterprise192Bit => 'WPA3-Enterprise 192 bits';
+  String get wifiSecurityEapWpa3Enterprise192Bit =>
+      'WPA3-Enterprise de 192 bits';
 
   @override
   String get wifiSecurityPasspointR1R2 => 'Passpoint R1/R2';
@@ -344,7 +345,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wifiPreciseLocationMessage =>
-      'Se necesita permiso de ubicación precisa para el nombre de la red Wi-Fi.';
+      'Se necesita permiso de ubicación precisa para consultar el nombre de la red Wi-Fi.';
 
   @override
   String get cellularDataEnabledLabel => 'Datos móviles activados';
@@ -365,7 +366,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get simTypeLabel => 'Tipo de SIM';
 
   @override
-  String get mobileCountryCodeLabel => 'Código de país móvil (MCC)';
+  String get mobileCountryCodeLabel => 'Código del país de la red móvil (MCC)';
 
   @override
   String get mobileNetworkCodeLabel => 'Código de red móvil (MNC)';
@@ -386,7 +387,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get voiceNetworkTypeLabel => 'Tipo de red de voz';
 
   @override
-  String get dataStateLabel => 'Estado de datos';
+  String get dataStateLabel => 'Estado de la conexión de datos';
 
   @override
   String get signalLevelLabel => 'Nivel de señal';
@@ -416,13 +417,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get simStatePukRequired => 'PUK necesario';
 
   @override
-  String get simStateNetworkLocked => 'Bloqueada a la red';
+  String get simStateNetworkLocked => 'Bloqueo de operador';
 
   @override
   String get simStateReady => 'Lista';
 
   @override
-  String get simStateNotReady => 'No lista';
+  String get simStateNotReady => 'Aún no está lista';
 
   @override
   String get simStatePermDisabled => 'Deshabilitada permanentemente';
@@ -434,7 +435,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get simStateCardRestricted => 'Tarjeta restringida';
 
   @override
-  String get simStateUnknown => 'Desconocido';
+  String get simStateUnknown => 'Desconocida';
 
   @override
   String get dataStateDisconnected => 'Desconectado';
@@ -452,17 +453,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dataStateDisconnecting => 'Desconectando';
 
   @override
-  String get dataStateHandoverInProgress => 'Traspaso en curso';
+  String get dataStateHandoverInProgress => 'Traspaso de conexión en curso';
 
   @override
   String get dataStateUnknown => 'Desconocido';
 
   @override
   String get phonePermissionRationale =>
-      'Se necesita permiso de estado del teléfono para los detalles de SIM y red móvil.';
+      'Se necesita permiso para consultar el estado del teléfono y obtener información de la SIM y la red móvil.';
 
   @override
-  String get bluetoothSupportedLabel => 'Bluetooth compatible';
+  String get bluetoothSupportedLabel => 'Compatible con Bluetooth';
 
   @override
   String get bluetoothEnabledLabel => 'Bluetooth activado';
@@ -533,7 +534,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bluetoothPermissionRationale =>
-      'Se necesita permiso de dispositivos cercanos para los detalles de Bluetooth.';
+      'Se necesita permiso de acceso a dispositivos cercanos para consultar los detalles de Bluetooth.';
 
   @override
   String get locationServicesLabel => 'Servicios de ubicación';
@@ -548,7 +549,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get passiveProviderLabel => 'Proveedor pasivo';
 
   @override
-  String get fusedProviderLabel => 'Proveedor fusionado';
+  String get fusedProviderLabel => 'Proveedor de ubicación combinada';
 
   @override
   String get providersLabel => 'Proveedores activados';
@@ -598,7 +599,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get satellitesVisibleLabel => 'Satélites a la vista';
 
   @override
-  String get satellitesUsedLabel => 'Usados en la posición';
+  String get satellitesUsedLabel => 'Usados para calcular la posición';
 
   @override
   String get constellationsLabel => 'Constelaciones';
@@ -639,15 +640,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationPermissionRationale =>
-      'Se necesita permiso de ubicación para los detalles de ubicación del dispositivo.';
+      'Se necesita permiso de ubicación para consultar la posición del dispositivo.';
 
   @override
   String get preciseLocationRationale =>
-      'Se necesita permiso de ubicación precisa para los detalles de los satélites GNSS.';
+      'Se necesita permiso de ubicación precisa para consultar los datos de los satélites GNSS.';
 
   @override
   String get externalIpDescription =>
-      'La IP externa no se lee automáticamente. Pulsa el botón para consultar a ipify.org las direcciones IPv4 e IPv6 públicas. ipify.org verá tu dirección IP.';
+      'La IP externa no se consulta automáticamente. Pulsa el botón para consultar las direcciones públicas IPv4 e IPv6 mediante ipify.org. Este servicio recibirá tu dirección IP.';
 
   @override
   String get externalIpProviderNote =>
@@ -673,7 +674,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get externalIpNoIpv6 =>
-      'No disponible: sin conexión IPv6 o la solicitud falló';
+      'No disponible: no hay conexión IPv6 o se produjo un error en la solicitud.';
 
   @override
   String get appearanceTitle => 'Apariencia';
@@ -692,7 +693,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageDirectionNote =>
-      'Los idiomas de derecha a izquierda cambian la dirección del diseño.';
+      'Los idiomas que se escriben de derecha a izquierda invierten la dirección del diseño.';
 
   @override
   String versionValue(String version) {
@@ -720,19 +721,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryDefaultDataSim =>
-      'Identifica la SIM o eSIM que Android usa para datos móviles de forma predeterminada. En Resumen muestra el nombre de esa SIM; aquí indica si esta suscripción es la predeterminada.';
+      'Identifica la SIM o eSIM que Android usa de forma predeterminada para los datos móviles. En la sección «Resumen» se muestra el nombre de esa SIM; aquí se indica si esta suscripción es la predeterminada.';
 
   @override
   String get glossaryTransports =>
-      'Los tipos de enlace de red que usa esta red, como Wi-Fi, móvil, Ethernet, VPN o Bluetooth.';
+      'Los tipos de enlace de red utilizados, como Wi-Fi, red móvil, Ethernet, VPN o Bluetooth.';
 
   @override
   String get glossaryInternetCapability =>
-      'Si Android cree que esta red puede llegar a internet.';
+      'Indica si Android considera que esta red puede acceder a internet.';
 
   @override
   String get glossaryValidatedInternet =>
-      'Si Android verificó correctamente que esta red tiene acceso real a internet.';
+      'Indica si Android ha comprobado que esta red dispone de acceso efectivo a internet.';
 
   @override
   String get glossaryCaptivePortal =>
@@ -740,11 +741,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryMetered =>
-      'Si esta red se considera medida, es decir, que el uso de datos puede contar para un límite o costar más.';
+      'Indica si la red se considera de uso medido, es decir, si el consumo de datos puede computar para un límite o generar cargos adicionales.';
 
   @override
   String get glossaryInterfaceName =>
-      'La interfaz de red del sistema usada para esta conexión, como wlan0 para Wi-Fi o rmnet0 para móvil.';
+      'La interfaz de red del sistema utilizada para esta conexión, como wlan0 para Wi-Fi o rmnet0 para la red móvil.';
 
   @override
   String get glossaryLocalAddresses =>
@@ -803,11 +804,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryReceiveLinkSpeed =>
-      'La velocidad de enlace de recepción (descarga) Wi-Fi actual, en megabits por segundo.';
+      'La velocidad actual de recepción (descarga) del enlace Wi-Fi, en megabits por segundo.';
 
   @override
   String get glossaryTransmitLinkSpeed =>
-      'La velocidad de enlace de transmisión (subida) Wi-Fi actual, en megabits por segundo.';
+      'La velocidad actual de transmisión (subida) del enlace Wi-Fi, en megabits por segundo.';
 
   @override
   String get glossaryFrequency =>
@@ -831,7 +832,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryCellularDataEnabled =>
-      'Si los datos móviles están activados para la suscripción de datos predeterminada.';
+      'Indica si los datos móviles están activados para la suscripción predeterminada de datos móviles.';
 
   @override
   String get glossaryCarrierName =>
@@ -847,7 +848,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySimSlot =>
-      'El índice lógico de ranura SIM que Android informa para esta suscripción. No tiene por qué coincidir con la bandeja SIM física.';
+      'El índice lógico de la ranura SIM que Android indica para esta suscripción. No tiene por qué coincidir con la bandeja física de la tarjeta SIM.';
 
   @override
   String get glossarySimType =>
@@ -855,7 +856,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryMcc =>
-      'Código de país móvil (MCC): un número de tres cifras que identifica el país de la red de origen de la SIM.';
+      'Código del país de la red móvil (MCC): número de tres cifras que identifica el país de la red de origen de la SIM.';
 
   @override
   String get glossaryMnc =>
@@ -911,11 +912,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryLocationServices =>
-      'Si el interruptor de Ubicación del sistema Android está activado.';
+      'Indica si los servicios de ubicación están activados en los ajustes de Android.';
 
   @override
   String get glossaryGpsProvider =>
-      'El proveedor de ubicación GPS usa señales de satélite para una posición precisa.';
+      'El proveedor de ubicación GPS utiliza señales de satélite para determinar la posición con precisión.';
 
   @override
   String get glossaryNetworkProvider =>
@@ -927,11 +928,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryEnabledProviders =>
-      'Los proveedores de ubicación que Android permite actualmente suministrar información de ubicación.';
+      'Los proveedores de ubicación que Android autoriza actualmente a suministrar información de ubicación.';
 
   @override
   String get glossaryProvider =>
-      'El proveedor de ubicación que generó esta posición, como GPS, red, pasivo o fusionado.';
+      'El proveedor de ubicación que determinó esta posición, como GPS, red, pasivo o de ubicación combinada.';
 
   @override
   String get glossaryLatitude =>
@@ -943,7 +944,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryAccuracy =>
-      'Radio de precisión horizontal estimado en metros. Los valores más pequeños son más precisos.';
+      'Radio estimado de incertidumbre horizontal, en metros. Cuanto menor es el valor, mayor es la precisión.';
 
   @override
   String get glossaryAltitude =>
@@ -965,7 +966,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySatellitesUsed =>
-      'El número de satélites visibles usados para calcular la última posición.';
+      'El número de satélites GNSS visibles utilizados para calcular la última posición.';
 
   @override
   String get glossaryConstellations =>
@@ -985,11 +986,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryTransportCellular =>
-      'La red móvil usa la red de radio de un operador para llamadas y datos móviles.';
+      'La red móvil utiliza la infraestructura de radio de un operador para las llamadas y los datos móviles.';
 
   @override
   String get glossaryTransportEthernet =>
-      'Ethernet es una conexión de red por cable, a menudo mediante USB-C o una base en teléfonos.';
+      'Ethernet es una conexión de red por cable, que en los teléfonos suele realizarse mediante USB-C o una base de conexión.';
 
   @override
   String get glossaryTransportVpn =>
@@ -997,7 +998,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryTransportBluetooth =>
-      'Bluetooth es una tecnología inalámbrica de corto alcance. Android puede usarla para acceder a la red mediante anclaje Bluetooth o una red personal.';
+      'Bluetooth es una tecnología inalámbrica de corto alcance. Android puede utilizarla para acceder a la red mediante el anclaje por Bluetooth o una red de área personal (PAN).';
 
   @override
   String get glossaryTransportWifiAware =>
@@ -1005,7 +1006,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryTransportLowPan =>
-      'Low-Power WAN (LoWPAN) es un transporte inalámbrico de bajo consumo usado en pequeñas redes IoT.';
+      'LoWPAN es una red inalámbrica de área personal de bajo consumo de energía, utilizada en pequeñas redes IoT.';
 
   @override
   String get glossaryTransportUsb =>
@@ -1025,7 +1026,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryBand5Ghz =>
-      'La banda de 5 GHz es más rápida que la de 2,4 GHz y con menos interferencias, pero tiene menos alcance.';
+      'La banda de 5 GHz es más rápida que la de 2,4 GHz y tiene menos interferencias, pero su alcance es menor.';
 
   @override
   String get glossaryBand6Ghz =>
@@ -1065,11 +1066,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySecurityWep =>
-      'WEP es un estándar de cifrado Wi-Fi obsoleto e inseguro que se rompe con facilidad.';
+      'WEP es un estándar de cifrado Wi-Fi obsoleto e inseguro que se puede vulnerar fácilmente.';
 
   @override
   String get glossarySecurityPsk =>
-      'WPA/WPA2-PSK usa una contraseña compartida. WPA2 es más fuerte que el WPA original.';
+      'WPA/WPA2-PSK utiliza una contraseña compartida. WPA2 ofrece mayor seguridad que el WPA original.';
 
   @override
   String get glossarySecurityEap =>
@@ -1077,7 +1078,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySecuritySae =>
-      'WPA3-Personal usa SAE (autenticación simultánea de iguales) para proteger las contraseñas contra ataques de adivinación sin conexión.';
+      'WPA3-Personal utiliza SAE (Simultaneous Authentication of Equals) para proteger las contraseñas frente a intentos de averiguarlas sin conexión.';
 
   @override
   String get glossarySecurityOwe =>
@@ -1097,19 +1098,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySecurityEapWpa3Enterprise =>
-      'WPA3-Enterprise usa autenticación EAP con criptografía más fuerte para redes empresariales.';
+      'WPA3-Enterprise utiliza la autenticación EAP con criptografía más robusta para redes empresariales.';
 
   @override
   String get glossarySecurityEapWpa3Enterprise192Bit =>
-      'WPA3-Enterprise 192 bits es un modo de WPA3-Enterprise con fuerza criptográfica de 192 bits.';
+      'WPA3-Enterprise de 192 bits es un modo de WPA3-Enterprise que ofrece un nivel de seguridad criptográfica de 192 bits.';
 
   @override
   String get glossarySecurityPasspointR1R2 =>
-      'Wi-Fi Passpoint (Hotspot 2.0) versiones 1 y 2 permiten itinerancia segura automática entre puntos de acceso participantes.';
+      'Las versiones 1 y 2 de Wi-Fi Passpoint (Hotspot 2.0) permiten la itinerancia automática y segura entre los puntos de acceso participantes.';
 
   @override
   String get glossarySecurityPasspointR3 =>
-      'Wi-Fi Passpoint versión 3 añade más funciones de seguridad y privacidad para la itinerancia automática entre puntos de acceso.';
+      'La versión 3 de Wi-Fi Passpoint añade funciones de seguridad y privacidad para la itinerancia automática entre puntos de acceso.';
 
   @override
   String get glossarySecurityDpp =>
@@ -1117,7 +1118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySimTypeEsim =>
-      'Una eSIM es un chip SIM integrado y reprogramable dentro del dispositivo. Los perfiles del operador se descargan en lugar de cambiar una tarjeta.';
+      'Una eSIM es un chip SIM integrado y reprogramable. Los perfiles del operador se descargan en lugar de tener que cambiar la tarjeta.';
 
   @override
   String get glossarySimTypePhysicalSim =>
@@ -1137,14 +1138,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossarySimStateNetworkLocked =>
-      'La SIM está bloqueada a una red de operador concreta.';
+      'La SIM está bloqueada para que solo pueda utilizarse en la red de un operador específico.';
 
   @override
   String get glossarySimStateReady => 'La SIM está lista para usarse.';
 
   @override
   String get glossarySimStateNotReady =>
-      'La SIM está presente pero aún no lista, por ejemplo mientras se inicializa.';
+      'La SIM está presente, pero aún no está lista, por ejemplo, mientras se inicializa.';
 
   @override
   String get glossarySimStatePermDisabled =>
@@ -1180,7 +1181,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryDataStateHandover =>
-      'La conexión de datos móviles está pasando entre tecnologías de red o celdas.';
+      'La conexión de datos móviles se está transfiriendo entre distintas tecnologías de red o celdas.';
 
   @override
   String get glossaryNetworkType5gNr =>
@@ -1192,7 +1193,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryNetworkTypeHspap =>
-      'HSPA+ es una tecnología de datos 3G evolucionada, más rápida que HSPA básica.';
+      'HSPA+ es una tecnología de datos 3G evolucionada, más rápida que HSPA convencional.';
 
   @override
   String get glossaryNetworkTypeHspa =>
@@ -1224,7 +1225,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryNetworkTypeEvdo0 =>
-      'EVDO 0 (Evolution-Data Optimized revisión 0) es un estándar de datos CDMA 3G temprano.';
+      'EVDO 0 (Evolution-Data Optimized, revisión 0) es una de las primeras variantes del estándar de datos CDMA 3G.';
 
   @override
   String get glossaryNetworkTypeEhrpd =>
@@ -1232,7 +1233,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryNetworkTypeIwlan =>
-      'IWLAN es Interworking WLAN, usado para servicios móviles como llamadas Wi-Fi por una conexión Wi-Fi.';
+      'IWLAN (Interworking WLAN) se utiliza para ofrecer servicios móviles, como las llamadas a través de Wi-Fi.';
 
   @override
   String get glossaryNetworkTypeCdma =>
@@ -1240,11 +1241,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryNetworkTypeEdge =>
-      'EDGE (Enhanced Data rates for GSM Evolution) es una tecnología de datos 2.5G sobre GSM.';
+      'EDGE (Enhanced Data rates for GSM Evolution) es una tecnología de datos móviles 2,5G sobre GSM.';
 
   @override
   String get glossaryNetworkTypeGprs =>
-      'GPRS (General Packet Radio Service) es una tecnología de datos 2G temprana.';
+      'GPRS (General Packet Radio Service) es una de las primeras tecnologías de datos móviles 2G.';
 
   @override
   String get glossaryNetworkTypeGsm =>
@@ -1256,7 +1257,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryNetworkType1xRtt =>
-      '1xRTT es CDMA2000 1x, una tecnología de datos CDMA 2.5G/3G.';
+      '1xRTT es CDMA2000 1x, una tecnología de datos CDMA 2,5G/3G.';
 
   @override
   String get glossaryDeviceTypeClassic =>
@@ -1272,7 +1273,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryProfileHeadset =>
-      'El perfil de auriculares transporta audio de auriculares y señales de micrófono.';
+      'El perfil de auriculares transmite el audio y las señales del micrófono.';
 
   @override
   String get glossaryProfileA2dp =>
@@ -1280,7 +1281,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryProfileHealth =>
-      'El perfil Health lo usan dispositivos médicos Bluetooth.';
+      'El perfil Health (Salud) lo utilizan los dispositivos médicos Bluetooth.';
 
   @override
   String get glossaryProfileGatt =>
@@ -1316,7 +1317,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryConstellationQzss =>
-      'QZSS es el Sistema de Satélites Cuasi-Zenital de Japón, que mejora la cobertura GPS en Japón y Asia-Pacífico.';
+      'QZSS (Quasi-Zenith Satellite System) es el sistema de satélites cuasicenitales de Japón, que mejora la cobertura del GPS en Japón y en la región de Asia-Pacífico.';
 
   @override
   String get glossaryConstellationSbas =>
@@ -1336,11 +1337,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryFusedProvider =>
-      'El proveedor de ubicación fusionado combina señales GPS, Wi-Fi, móviles y de sensores para estimar la posición de forma eficiente.';
+      'El proveedor de ubicación combinada integra señales de GPS, Wi-Fi, redes móviles y sensores para estimar la posición de forma eficiente.';
 
   @override
   String get glossaryAndroidVersion =>
-      'La versión de Android que informa este dispositivo. Las versiones nuevas exponen más datos, pero las reglas de permisos y de fabricantes siguen variando.';
+      'La versión de Android indicada por este dispositivo. Las versiones más recientes proporcionan más datos, pero las reglas de permisos y las restricciones de los fabricantes siguen variando.';
 
   @override
   String get glossaryApiLevel =>
@@ -1352,11 +1353,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryWifiHardware =>
-      'Si este dispositivo tiene hardware Wi-Fi. Cuando es No, las filas de Wi-Fi siguen como No disponible.';
+      'Indica si este dispositivo dispone de hardware Wi-Fi. Si la respuesta es «No», los campos de Wi-Fi siguen mostrando «No disponible».';
 
   @override
   String get glossaryTelephonyHardware =>
-      'Si este dispositivo tiene hardware de telefonía móvil. Cuando es No, las filas de SIM y datos móviles siguen como No disponible.';
+      'Indica si este dispositivo dispone de hardware de telefonía móvil. Si la respuesta es «No», los campos de SIM y datos móviles siguen mostrando «No disponible».';
 
   @override
   String get glossaryBluetoothHardware =>
@@ -1376,17 +1377,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryUpstreamBandwidth =>
-      'Ancho de banda de subida (carga) estimado por Android para esta red en kilobits por segundo. Es una estimación, no una prueba de velocidad.';
+      'Ancho de banda de subida estimado por Android para esta red, en kilobits por segundo. Es una estimación, no una prueba de velocidad.';
 
   @override
   String get glossaryAverageCn0 =>
-      'Densidad media de portadora-ruido (C/N0) de los satélites visibles, en dB-Hz. Los valores más altos indican una señal más limpia.';
+      'Relación media entre la potencia de la portadora y la densidad espectral de potencia del ruido (C/N0) de los satélites visibles, en dB-Hz. Los valores más altos indican una señal de mejor calidad.';
 
   @override
   String get glossaryConstellationAverageCn0 =>
-      'C/N0 medio de cada constelación de satélites. Los valores más altos indican una señal más limpia para ese sistema.';
+      'Relación C/N0 media de cada constelación de satélites. Los valores más altos indican una señal de mejor calidad para ese sistema.';
 
   @override
   String get glossaryMockLocation =>
-      'Si esta ubicación provino de una aplicación de ubicación simulada en lugar de hardware real. Las ubicaciones simuladas son útiles para pruebas, pero no son una posición real.';
+      'Indica si esta ubicación procede de una aplicación de ubicación simulada en lugar de hardware real. Las ubicaciones simuladas son útiles para las pruebas, pero no representan necesariamente la ubicación real del dispositivo.';
 }

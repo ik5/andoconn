@@ -13,7 +13,7 @@ android/                         Android project wrapper and Kotlin code
 lib/                             Dart/Flutter application code
   main.dart                      App widget, themes, localization wiring
   connectivity/                  Models, platform channel wrapper, external IP
-  l10n/                          English text strings and generated getters
+  l10n/                          UI strings (app_en.arb template plus translations) and generated getters
   ui/                            Dashboard page, sections, widgets, helpers
 test/                            Automated tests (Dart, no phone required)
 docs/                            Guides (this folder)
@@ -244,7 +244,8 @@ Number formatting, timestamp/time formatting via `intl`, and `joinNonEmpty`.
 All user-visible English strings. Add a key here, run `flutter gen-l10n`, and
 use `AppLocalizations.of(context).yourKey`. To add another language, add
 `app_<locale>.arb` in the same folder and regenerate; layouts already use
-`start`/`end` and directional widgets for right-to-left support.
+`start`/`end` and directional widgets for right-to-left support. Native-speaker
+review notes for Spanish and Portuguese live in [l10n/](l10n/).
 
 ## Tests
 

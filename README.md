@@ -41,6 +41,7 @@ identify a subscriber or a local address are blacked out in these captures.
 | See four real bugs found in this project and how they were fixed | [docs/BUG_FIX_EXAMPLES.md](docs/BUG_FIX_EXAMPLES.md) |
 | Prepare an F-Droid submission | [docs/FDROID.md](docs/FDROID.md) |
 | Publish signed APKs on a GitHub Release | [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md) |
+| Read Spanish and Portuguese translation review notes | [docs/l10n/README.md](docs/l10n/README.md) |
 
 ## Features
 
